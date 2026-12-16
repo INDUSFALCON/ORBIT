@@ -99,7 +99,7 @@ export const LeftSidebar: React.FC = () => {
           </h2>
           {activeTab === 'device' || activeTab === 'media' ? (
             <span className="rounded bg-orbit-accent-soft px-1.5 py-0.5 text-[10px] font-medium text-orbit-accent">
-              Active · {activeTab === 'device' ? 'M3' : 'M4'}
+              Active · {activeTab === 'device' ? 'M3' : 'M5'}
             </span>
           ) : (
             <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted">

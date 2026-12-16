@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 4 — Screenshot Importer (Complete) → Starting Milestone 5 (Video Importer)  
-**Status:** Milestone 4 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
+**Current Milestone:** Milestone 5 — Video Importer (Complete) → Starting Milestone 6 (Lighting and Materials)  
+**Status:** Milestone 5 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
 **Last Updated:** 2026-12-16
 
 ---
@@ -40,7 +40,12 @@
   - [x] Implemented `useScreenTexture` hook with sRGB + max anisotropy + automatic GPU texture disposal
   - [x] Built `MediaPanel` (`src/features/media/MediaPanel.tsx`) with PNG/JPG/JPEG/WebP import, Sample UI generator, Fit Mode, Zoom, Offset X/Y, and Alpha Underlay color
   - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
-- [ ] **Milestone 5 — Video Importer** (In Progress)
+- [x] **Milestone 5 — Video Importer**
+  - [x] Implemented `ScreenVideoController` (`src/services/videoController.ts`) for play/pause/seek/loop and deterministic `seekAndWait` frame synchronization
+  - [x] Extended `useScreenTexture` to bind `THREE.VideoTexture` with `loadedmetadata`, `timeupdate`, `ended`, and codec error reporting
+  - [x] Added MP4/MOV import and Video Playback transport/scrubber controls to `MediaPanel`
+  - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
+- [ ] **Milestone 6 — Lighting and Materials** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**

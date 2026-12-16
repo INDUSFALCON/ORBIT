@@ -1,7 +1,18 @@
 import React, { useState } from 'react';
-import { ImagePlus, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
+import {
+  Film,
+  ImagePlus,
+  Pause,
+  Play,
+  Repeat,
+  RotateCcw,
+  SkipBack,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
 import { SliderControl } from '@/components/controls/SliderControl';
 import { orbitClient } from '@/services/orbitApi';
+import { videoController } from '@/services/videoController';
 import { useMediaStore } from '@/stores/useMediaStore';
 import { createSampleScreenDataUrl } from '@/three/screenTextureUtils';
 import type { MediaFitMode } from '@/types/media';
@@ -21,6 +32,13 @@ function readImageDimensions(url: string): Promise<{ width: number; height: numb
   });
 }
 
+function formatSeconds(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '00:00.0';
+  const mins = Math.floor(sec / 60);
+  const rem = sec % 60;
+  return `${String(mins).padStart(2, '0')}:${rem.toFixed(1).padStart(4, '0')}`;
+}
+
 export const MediaPanel: React.FC = () => {
   const kind = useMediaStore((s) => s.kind);
   const fileName = useMediaStore((s) => s.fileName);
@@ -31,8 +49,14 @@ export const MediaPanel: React.FC = () => {
   const offsetX = useMediaStore((s) => s.offsetX);
   const offsetY = useMediaStore((s) => s.offsetY);
   const backgroundColor = useMediaStore((s) => s.backgroundColor);
+  const isPlaying = useMediaStore((s) => s.isPlaying);
+  const currentTime = useMediaStore((s) => s.currentTime);
+  const duration = useMediaStore((s) => s.duration);
+  const loop = useMediaStore((s) => s.loop);
+  const mediaError = useMediaStore((s) => s.mediaError);
 
   const setImageMedia = useMediaStore((s) => s.setImageMedia);
+  const setVideoMedia = useMediaStore((s) => s.setVideoMedia);
   const clearMedia = useMediaStore((s) => s.clearMedia);
   const setFitMode = useMediaStore((s) => s.setFitMode);
   const setScale = useMediaStore((s) => s.setScale);
@@ -40,12 +64,12 @@ export const MediaPanel: React.FC = () => {
   const setOffsetY = useMediaStore((s) => s.setOffsetY);
   const setBackgroundColor = useMediaStore((s) => s.setBackgroundColor);
   const resetFraming = useMediaStore((s) => s.resetFraming);
+  const setMediaError = useMediaStore((s) => s.setMediaError);
 
-  const [error, setError] = useState<string | null>(null);
   const [isImporting, setIsImporting] = useState(false);
 
   const handleImportImage = async () => {
-    setError(null);
+    setMediaError(null);
     setIsImporting(true);
     try {
       const selected = await orbitClient.openMediaDialog('image');
@@ -59,14 +83,35 @@ export const MediaPanel: React.FC = () => {
         naturalHeight: dims.height,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to import screenshot.');
+      setMediaError(err instanceof Error ? err.message : 'Failed to import screenshot.');
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
+  const handleImportVideo = async () => {
+    setMediaError(null);
+    setIsImporting(true);
+    try {
+      const selected = await orbitClient.openMediaDialog('video');
+      if (!selected) return;
+      setVideoMedia({
+        url: selected.mediaUrl,
+        filePath: selected.filePath,
+        fileName: selected.fileName,
+        naturalWidth: 1080,
+        naturalHeight: 1920,
+        duration: 0,
+      });
+    } catch (err) {
+      setMediaError(err instanceof Error ? err.message : 'Failed to import video.');
     } finally {
       setIsImporting(false);
     }
   };
 
   const handleLoadSample = () => {
-    setError(null);
+    setMediaError(null);
     const sampleUrl = createSampleScreenDataUrl();
     if (!sampleUrl) return;
     setImageMedia({
@@ -100,7 +145,7 @@ export const MediaPanel: React.FC = () => {
 
         <p className="mt-1 truncate text-[11px] text-orbit-muted">
           {kind === 'none'
-            ? 'No screenshot loaded'
+            ? 'No media loaded'
             : `${fileName ?? 'Media'} (${naturalWidth}×${naturalHeight})`}
         </p>
 
@@ -113,12 +158,18 @@ export const MediaPanel: React.FC = () => {
           >
             <ImagePlus className="h-3.5 w-3.5" />
             <span>
-              {isImporting
-                ? 'Importing...'
-                : kind === 'image'
-                  ? 'Replace Screenshot'
-                  : 'Import Screenshot'}
+              {kind === 'image' ? 'Replace Screenshot' : 'Import Screenshot'}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleImportVideo()}
+            disabled={isImporting}
+            className="flex w-full items-center justify-center gap-1.5 rounded-md border border-orbit-border bg-orbit-elevated px-2.5 py-1.5 text-xs font-medium text-orbit-text transition-colors hover:border-orbit-accent/60 disabled:opacity-50"
+          >
+            <Film className="h-3.5 w-3.5 text-orbit-accent" />
+            <span>{kind === 'video' ? 'Replace Video' : 'Import Video (MP4/MOV)'}</span>
           </button>
 
           <button
@@ -132,15 +183,85 @@ export const MediaPanel: React.FC = () => {
         </div>
 
         <p className="mt-2 text-[10px] text-orbit-dim">
-          Supports PNG (with alpha), JPG, JPEG, WebP. Video import arrives in M5.
+          Images: PNG, JPG, JPEG, WebP · Videos: MP4, MOV
         </p>
 
-        {error && (
+        {mediaError && (
           <p className="mt-2 rounded bg-red-500/10 p-2 text-[11px] text-red-300">
-            {error}
+            {mediaError}
           </p>
         )}
       </div>
+
+      {/* Video Playback Controls (active when video is loaded) */}
+      {kind === 'video' && (
+        <div className="rounded-md border border-orbit-border-subtle bg-orbit-surface/70 p-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-medium text-orbit-text">
+              Video Playback
+            </span>
+            <span className="font-mono text-[10px] text-orbit-muted">
+              {formatSeconds(currentTime)} / {formatSeconds(duration)}
+            </span>
+          </div>
+
+          <div className="mt-2.5 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => videoController.seek(0)}
+              title="Jump to start"
+              className="flex h-7 w-7 items-center justify-center rounded border border-orbit-border bg-orbit-panel text-orbit-muted hover:text-orbit-text"
+            >
+              <SkipBack className="h-3.5 w-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                isPlaying ? videoController.pause() : void videoController.play()
+              }
+              className="flex h-7 flex-1 items-center justify-center gap-1.5 rounded bg-orbit-accent-soft text-xs font-medium text-orbit-accent ring-1 ring-orbit-accent/30 hover:bg-orbit-accent/25"
+            >
+              {isPlaying ? (
+                <>
+                  <Pause className="h-3.5 w-3.5" />
+                  <span>Pause</span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-3.5 w-3.5" />
+                  <span>Play</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => videoController.setLoop(!loop)}
+              title={loop ? 'Loop enabled' : 'Loop disabled'}
+              className={`flex h-7 w-7 items-center justify-center rounded border transition-colors ${
+                loop
+                  ? 'border-orbit-accent/40 bg-orbit-accent-soft text-orbit-accent'
+                  : 'border-orbit-border bg-orbit-panel text-orbit-dim hover:text-orbit-text'
+              }`}
+            >
+              <Repeat className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="mt-2.5">
+            <input
+              type="range"
+              min={0}
+              max={Math.max(duration, 0.01)}
+              step={0.01}
+              value={Math.min(currentTime, Math.max(duration, 0.01))}
+              onChange={(e) => videoController.seek(parseFloat(e.target.value))}
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-orbit-elevated accent-orbit-accent"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Screen Framing & Crop Controls */}
       <div className="rounded-md border border-orbit-border-subtle bg-orbit-surface/70 p-3">

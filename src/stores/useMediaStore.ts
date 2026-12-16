@@ -1,6 +1,10 @@
 import { create } from 'zustand';
 import type { MediaFitMode, ScreenMediaState } from '@/types/media';
 
+interface MediaStoreStateExtended extends ScreenMediaState {
+  mediaError: string | null;
+}
+
 interface MediaStoreActions {
   setImageMedia: (payload: {
     url: string;
@@ -28,9 +32,11 @@ interface MediaStoreActions {
   setVideoTime: (time: number) => void;
   setVideoDuration: (duration: number) => void;
   setVideoLoop: (loop: boolean) => void;
+  setNaturalDimensions: (width: number, height: number) => void;
+  setMediaError: (error: string | null) => void;
 }
 
-const INITIAL_MEDIA: ScreenMediaState = {
+const INITIAL_MEDIA: MediaStoreStateExtended = {
   kind: 'none',
   url: null,
   filePath: null,
@@ -46,9 +52,10 @@ const INITIAL_MEDIA: ScreenMediaState = {
   currentTime: 0,
   duration: 0,
   loop: true,
+  mediaError: null,
 };
 
-export const useMediaStore = create<ScreenMediaState & MediaStoreActions>((set) => ({
+export const useMediaStore = create<MediaStoreStateExtended & MediaStoreActions>((set) => ({
   ...INITIAL_MEDIA,
 
   setImageMedia: ({ url, filePath, fileName, naturalWidth, naturalHeight }) =>
@@ -62,6 +69,7 @@ export const useMediaStore = create<ScreenMediaState & MediaStoreActions>((set) 
       isPlaying: false,
       currentTime: 0,
       duration: 0,
+      mediaError: null,
     }),
 
   setVideoMedia: ({
@@ -82,6 +90,7 @@ export const useMediaStore = create<ScreenMediaState & MediaStoreActions>((set) 
       duration,
       currentTime: 0,
       isPlaying: true,
+      mediaError: null,
     }),
 
   clearMedia: () => set({ ...INITIAL_MEDIA }),
@@ -105,4 +114,7 @@ export const useMediaStore = create<ScreenMediaState & MediaStoreActions>((set) 
   setVideoTime: (currentTime) => set({ currentTime }),
   setVideoDuration: (duration) => set({ duration }),
   setVideoLoop: (loop) => set({ loop }),
+  setNaturalDimensions: (naturalWidth, naturalHeight) =>
+    set({ naturalWidth, naturalHeight }),
+  setMediaError: (mediaError) => set({ mediaError }),
 }));

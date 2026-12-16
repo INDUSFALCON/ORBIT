@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 5 — Video Importer)
+- Implemented `ScreenVideoController` (`src/services/videoController.ts`) and extended `useScreenTexture` for `THREE.VideoTexture` playback, scrubbing, looping, and deterministic `seekAndWait` synchronization.
+- Added MP4/MOV import and interactive video scrubber/transport controls in `MediaPanel`.
+
 ### Added (Milestone 4 — Screenshot Importer)
 - Implemented `useMediaStore`, `useScreenTexture`, and custom GLSL `ScreenShaderMaterial` (`src/three/screenTextureUtils.ts`) with `Cover`, `Contain`, `Stretch`, zoom/crop, X/Y offset, and transparent PNG alpha compositing.
 - Added `MediaPanel` (`src/features/media/MediaPanel.tsx`) supporting PNG, JPG, JPEG, WebP import and built-in Sample UI showcase generation.

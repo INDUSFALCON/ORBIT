@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 4 Complete → Starting Milestone 5 (Video Importer)
+**Current Milestone:** Milestone 5 Complete → Starting Milestone 6 (Lighting and Materials)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 4 is complete and verified. Users can import PNG/JPG/JPEG/WebP screenshots onto the 3D screen surface (or load the built-in Sample UI), switch Cover/Contain/Stretch fitting, zoom, pan, and set transparent underlay colors while keeping the screen locked to the device across 3D transforms.
+Milestone 5 is complete and verified. ORBIT supports importing MP4 and MOV screen recordings via the range-capable `orbit-media://` protocol, rendering them as live `THREE.VideoTexture`s with play/pause, scrubbing, looping, and screen aspect fitting.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`

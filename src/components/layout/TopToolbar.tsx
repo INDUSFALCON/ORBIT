@@ -47,7 +47,7 @@ export const TopToolbar: React.FC = () => {
             {projectName}
           </span>
           <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-dim">
-            M4 Screenshots
+            M5 Video &amp; Media
           </span>
         </div>
       </div>
