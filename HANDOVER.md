@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 5 Complete → Starting Milestone 6 (Lighting and Materials)
+**Current Milestone:** Milestone 6 Complete → Starting Milestone 7 (Background Studio)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 5 is complete and verified. ORBIT supports importing MP4 and MOV screen recordings via the range-capable `orbit-media://` protocol, rendering them as live `THREE.VideoTexture`s with play/pause, scrubbing, looping, and screen aspect fitting.
+Milestone 6 is complete and verified. ORBIT features 8 environment lighting presets, full 3-point light & exposure/shadow controls, and a real-time Materials Studio for device finishes, glass reflections, screen brightness, and camera optics.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`

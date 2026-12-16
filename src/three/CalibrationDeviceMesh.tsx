@@ -3,6 +3,7 @@ import { RoundedBox } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { SCREEN_ASPECT_RATIO } from '@/types/media';
+import { useMaterialsStore } from '@/stores/useMaterialsStore';
 import { useMediaStore } from '@/stores/useMediaStore';
 import { createRoundedScreenGeometry } from './screenGeometry';
 import {
@@ -12,18 +13,22 @@ import {
 
 interface CalibrationDeviceMeshProps {
   screenTexture: THREE.Texture | null;
-  screenBrightness?: number;
 }
 
 /**
  * Physically proportioned iPhone 17 Pro calibration rig (~71.5 x 149.6 x 8.25 mm)
  * with separated frame, buttons, camera lenses, front glass, and UV-clean screen mesh.
- * Used when no verified external GLB asset is loaded.
  */
 export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
   screenTexture,
-  screenBrightness = 1,
 }) => {
+  const frameColor = useMaterialsStore((s) => s.frameColor);
+  const frameRoughness = useMaterialsStore((s) => s.frameRoughness);
+  const frameMetalness = useMaterialsStore((s) => s.frameMetalness);
+  const glassReflectivity = useMaterialsStore((s) => s.glassReflectivity);
+  const lensColor = useMaterialsStore((s) => s.lensColor);
+  const lensRoughness = useMaterialsStore((s) => s.lensRoughness);
+
   const screenGeometry = useMemo(
     () => createRoundedScreenGeometry(0.658, 1.434, 0.048, 16),
     [],
@@ -45,8 +50,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
 
   useFrame(() => {
     const media = useMediaStore.getState();
+    const materials = useMaterialsStore.getState();
     const mediaAspect =
-      media.naturalHeight > 0 ? media.naturalWidth / media.naturalHeight : SCREEN_ASPECT_RATIO;
+      media.naturalHeight > 0
+        ? media.naturalWidth / media.naturalHeight
+        : SCREEN_ASPECT_RATIO;
     const [sx, sy] = computeMediaUvScale(
       SCREEN_ASPECT_RATIO,
       mediaAspect,
@@ -59,7 +67,7 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
     screenMaterial.uniforms.uScale.value.set(sx, sy);
     screenMaterial.uniforms.uOffset.value.set(media.offsetX, media.offsetY);
     screenMaterial.uniforms.uBgColor.value.set(media.backgroundColor);
-    screenMaterial.uniforms.uBrightness.value = screenBrightness;
+    screenMaterial.uniforms.uBrightness.value = materials.screenBrightness;
   });
 
   return (
@@ -73,9 +81,9 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         receiveShadow
       >
         <meshStandardMaterial
-          color="#2c2c34"
-          metalness={0.88}
-          roughness={0.26}
+          color={frameColor}
+          metalness={frameMetalness}
+          roughness={frameRoughness}
         />
       </RoundedBox>
 
@@ -87,7 +95,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         position={[0.359, 0.15, 0]}
         castShadow
       >
-        <meshStandardMaterial color="#363640" metalness={0.9} roughness={0.24} />
+        <meshStandardMaterial
+          color={frameColor}
+          metalness={frameMetalness}
+          roughness={Math.max(0.05, frameRoughness - 0.03)}
+        />
       </RoundedBox>
       <RoundedBox
         args={[0.008, 0.105, 0.022]}
@@ -96,7 +108,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         position={[0.357, -0.21, 0]}
         castShadow
       >
-        <meshStandardMaterial color="#25252d" metalness={0.85} roughness={0.3} />
+        <meshStandardMaterial
+          color={frameColor}
+          metalness={frameMetalness}
+          roughness={frameRoughness + 0.04}
+        />
       </RoundedBox>
 
       {/* Action & Volume Buttons (Left Edge) */}
@@ -107,7 +123,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         position={[-0.359, 0.34, 0]}
         castShadow
       >
-        <meshStandardMaterial color="#363640" metalness={0.9} roughness={0.24} />
+        <meshStandardMaterial
+          color={frameColor}
+          metalness={frameMetalness}
+          roughness={Math.max(0.05, frameRoughness - 0.03)}
+        />
       </RoundedBox>
       <RoundedBox
         args={[0.012, 0.095, 0.022]}
@@ -116,7 +136,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         position={[-0.359, 0.19, 0]}
         castShadow
       >
-        <meshStandardMaterial color="#363640" metalness={0.9} roughness={0.24} />
+        <meshStandardMaterial
+          color={frameColor}
+          metalness={frameMetalness}
+          roughness={Math.max(0.05, frameRoughness - 0.03)}
+        />
       </RoundedBox>
       <RoundedBox
         args={[0.012, 0.095, 0.022]}
@@ -125,7 +149,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         position={[-0.359, 0.06, 0]}
         castShadow
       >
-        <meshStandardMaterial color="#363640" metalness={0.9} roughness={0.24} />
+        <meshStandardMaterial
+          color={frameColor}
+          metalness={frameMetalness}
+          roughness={Math.max(0.05, frameRoughness - 0.03)}
+        />
       </RoundedBox>
 
       {/* Front Display Bezel */}
@@ -138,7 +166,7 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         <meshStandardMaterial color="#050507" metalness={0.1} roughness={0.25} />
       </RoundedBox>
 
-      {/* Active Screen Surface (clean [0..1] UVs + custom fit/crop/alpha shader) */}
+      {/* Active Screen Surface */}
       <mesh
         name="ORBIT_Screen"
         geometry={screenGeometry}
@@ -156,7 +184,7 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         <meshStandardMaterial color="#020203" roughness={0.15} metalness={0.1} />
       </RoundedBox>
 
-      {/* Subtle Front Protective Glass Reflection Layer */}
+      {/* Front Protective Glass Reflection Layer */}
       <RoundedBox
         args={[0.69, 1.468, 0.002]}
         radius={0.052}
@@ -166,11 +194,12 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         <meshPhysicalMaterial
           color="#ffffff"
           transparent
-          opacity={0.06}
+          opacity={glassReflectivity}
           roughness={0.04}
           metalness={0}
           clearcoat={1}
           clearcoatRoughness={0.04}
+          envMapIntensity={1.6}
           depthWrite={false}
         />
       </RoundedBox>
@@ -183,7 +212,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         position={[0, 0, -0.04]}
         receiveShadow
       >
-        <meshStandardMaterial color="#1f1f27" metalness={0.22} roughness={0.55} />
+        <meshStandardMaterial
+          color={frameColor}
+          metalness={frameMetalness * 0.35}
+          roughness={Math.min(0.9, frameRoughness + 0.25)}
+        />
       </RoundedBox>
 
       {/* Rear Camera Housing Plateau */}
@@ -194,7 +227,11 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         position={[-0.155, 0.535, -0.05]}
         castShadow
       >
-        <meshStandardMaterial color="#25252e" metalness={0.78} roughness={0.28} />
+        <meshStandardMaterial
+          color={frameColor}
+          metalness={frameMetalness * 0.85}
+          roughness={frameRoughness}
+        />
       </RoundedBox>
 
       {/* Triple Camera Lenses */}
@@ -206,14 +243,18 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         <group key={idx} position={[cx, cy, -0.062]}>
           <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
             <cylinderGeometry args={[0.058, 0.058, 0.014, 32]} />
-            <meshStandardMaterial color="#343440" metalness={0.92} roughness={0.18} />
+            <meshStandardMaterial
+              color={frameColor}
+              metalness={Math.min(1, frameMetalness + 0.05)}
+              roughness={Math.max(0.05, frameRoughness - 0.06)}
+            />
           </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -0.004]}>
             <cylinderGeometry args={[0.044, 0.044, 0.012, 32]} />
             <meshPhysicalMaterial
-              color="#070914"
-              metalness={0.15}
-              roughness={0.04}
+              color={lensColor}
+              metalness={0.18}
+              roughness={lensRoughness}
               clearcoat={1}
               clearcoatRoughness={0.02}
             />

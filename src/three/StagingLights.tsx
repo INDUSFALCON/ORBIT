@@ -1,19 +1,65 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ContactShadows, Environment, Grid, Lightformer } from '@react-three/drei';
+import { useFrame, useThree } from '@react-three/fiber';
+import * as THREE from 'three';
+import { LIGHTING_PRESETS } from '@/types/lighting';
+import { useLightingStore } from '@/stores/useLightingStore';
 import { useViewportStore } from '@/stores/useViewportStore';
+
+const DEG_TO_RAD = Math.PI / 180;
 
 export const StagingLights: React.FC = () => {
   const showGrid = useViewportStore((s) => s.showGrid);
+  const preset = useLightingStore((s) => s.preset);
+  const environmentIntensity = useLightingStore((s) => s.environmentIntensity);
+  const environmentRotationDeg = useLightingStore((s) => s.environmentRotationDeg);
+  const shadowIntensity = useLightingStore((s) => s.shadowIntensity);
+  const shadowSoftness = useLightingStore((s) => s.shadowSoftness);
+
+  const keyLightRef = useRef<THREE.DirectionalLight>(null);
+  const fillLightRef = useRef<THREE.DirectionalLight>(null);
+  const rimLightRef = useRef<THREE.DirectionalLight>(null);
+
+  const { gl, scene } = useThree();
+  const presetCfg = LIGHTING_PRESETS[preset];
+
+  useFrame(() => {
+    const state = useLightingStore.getState();
+    gl.toneMappingExposure = state.exposure;
+    scene.environmentIntensity = state.environmentIntensity;
+
+    if (keyLightRef.current) {
+      const az = state.keyAzimuthDeg * DEG_TO_RAD;
+      const el = state.keyElevationDeg * DEG_TO_RAD;
+      const radius = 6.2;
+      keyLightRef.current.position.set(
+        radius * Math.cos(el) * Math.sin(az),
+        radius * Math.sin(el),
+        radius * Math.cos(el) * Math.cos(az),
+      );
+      keyLightRef.current.intensity = state.keyIntensity;
+      keyLightRef.current.color.set(state.keyColor);
+    }
+
+    if (fillLightRef.current) {
+      fillLightRef.current.intensity = state.fillIntensity;
+    }
+
+    if (rimLightRef.current) {
+      rimLightRef.current.intensity = state.rimIntensity;
+      rimLightRef.current.color.set(state.rimColor);
+    }
+  });
 
   return (
     <>
-      <ambientLight intensity={0.22} />
+      <ambientLight intensity={0.2} />
 
       {/* Key Light */}
       <directionalLight
+        ref={keyLightRef}
         position={[3.5, 4.5, 4.0]}
         intensity={2.1}
-        color="#ffffff"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -28,6 +74,7 @@ export const StagingLights: React.FC = () => {
 
       {/* Fill Light */}
       <directionalLight
+        ref={fillLightRef}
         position={[-3.2, 1.5, 2.5]}
         intensity={0.75}
         color="#d8dcff"
@@ -35,20 +82,25 @@ export const StagingLights: React.FC = () => {
 
       {/* Rim Light */}
       <directionalLight
+        ref={rimLightRef}
         position={[-1.5, 2.5, -3.5]}
         intensity={1.35}
         color="#c084fc"
       />
 
-      {/* Procedural Studio IBL Environment (offline, zero external HDRI needed) */}
-      <Environment resolution={256}>
+      {/* Procedural Studio IBL Environment */}
+      <Environment
+        resolution={256}
+        environmentIntensity={environmentIntensity}
+        environmentRotation={[0, environmentRotationDeg * DEG_TO_RAD, 0]}
+      >
         <group rotation={[-Math.PI / 3, 0, 0]}>
           <Lightformer
             form="rect"
             intensity={3}
             position={[0, 4, -2]}
             scale={[6, 3, 1]}
-            color="#ffffff"
+            color={presetCfg.envTopColor}
           />
           <Lightformer
             form="rect"
@@ -56,7 +108,7 @@ export const StagingLights: React.FC = () => {
             position={[-4, 1, 1]}
             rotation={[0, Math.PI / 2, 0]}
             scale={[5, 2.5, 1]}
-            color="#e2e8ff"
+            color={presetCfg.envLeftColor}
           />
           <Lightformer
             form="rect"
@@ -64,7 +116,7 @@ export const StagingLights: React.FC = () => {
             position={[4, 0.5, 1]}
             rotation={[0, -Math.PI / 2, 0]}
             scale={[5, 2.5, 1]}
-            color="#d8b4fe"
+            color={presetCfg.envRightColor}
           />
           <Lightformer
             form="ring"
@@ -72,7 +124,7 @@ export const StagingLights: React.FC = () => {
             position={[0, -3, 0]}
             rotation={[Math.PI / 2, 0, 0]}
             scale={4}
-            color="#4c1d95"
+            color={presetCfg.envBottomColor}
           />
         </group>
       </Environment>
@@ -80,9 +132,9 @@ export const StagingLights: React.FC = () => {
       {/* Floor Contact Shadow Catcher */}
       <ContactShadows
         position={[0, -0.92, 0]}
-        opacity={0.48}
+        opacity={shadowIntensity}
         scale={6}
-        blur={2.4}
+        blur={shadowSoftness}
         far={2.5}
       />
 

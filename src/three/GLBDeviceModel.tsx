@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { SCREEN_ASPECT_RATIO } from '@/types/media';
 import { useDeviceStore } from '@/stores/useDeviceStore';
+import { useMaterialsStore } from '@/stores/useMaterialsStore';
 import { useMediaStore } from '@/stores/useMediaStore';
 import { disposeObject3D } from './screenGeometry';
 import {
@@ -43,6 +44,7 @@ export const GLBDeviceModel: React.FC<GLBDeviceModelProps> = ({
 
   useFrame(() => {
     const media = useMediaStore.getState();
+    const materials = useMaterialsStore.getState();
     const mediaAspect =
       media.naturalHeight > 0 ? media.naturalWidth / media.naturalHeight : SCREEN_ASPECT_RATIO;
     const [sx, sy] = computeMediaUvScale(
@@ -57,6 +59,7 @@ export const GLBDeviceModel: React.FC<GLBDeviceModelProps> = ({
     screenMaterial.uniforms.uScale.value.set(sx, sy);
     screenMaterial.uniforms.uOffset.value.set(media.offsetX, media.offsetY);
     screenMaterial.uniforms.uBgColor.value.set(media.backgroundColor);
+    screenMaterial.uniforms.uBrightness.value = materials.screenBrightness;
   });
 
   useEffect(() => {

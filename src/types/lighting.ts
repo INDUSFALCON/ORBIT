@@ -1,0 +1,197 @@
+export type LightingPresetId =
+  | 'studio'
+  | 'interior'
+  | 'city'
+  | 'courtyard'
+  | 'forest'
+  | 'sunrise'
+  | 'sunset'
+  | 'night';
+
+export interface LightingSettings {
+  preset: LightingPresetId;
+  environmentIntensity: number;
+  environmentRotationDeg: number;
+  keyIntensity: number;
+  keyAzimuthDeg: number;
+  keyElevationDeg: number;
+  keyColor: string;
+  fillIntensity: number;
+  rimIntensity: number;
+  rimColor: string;
+  exposure: number;
+  shadowIntensity: number;
+  shadowSoftness: number;
+}
+
+export interface LightingPresetConfig extends Omit<LightingSettings, 'preset'> {
+  id: LightingPresetId;
+  label: string;
+  envTopColor: string;
+  envLeftColor: string;
+  envRightColor: string;
+  envBottomColor: string;
+}
+
+export const LIGHTING_PRESETS: Record<LightingPresetId, LightingPresetConfig> = {
+  studio: {
+    id: 'studio',
+    label: 'Studio',
+    environmentIntensity: 0.9,
+    environmentRotationDeg: 130,
+    keyIntensity: 2.1,
+    keyAzimuthDeg: 38,
+    keyElevationDeg: 45,
+    keyColor: '#ffffff',
+    fillIntensity: 0.75,
+    rimIntensity: 1.4,
+    rimColor: '#c084fc',
+    exposure: 1.0,
+    shadowIntensity: 0.48,
+    shadowSoftness: 2.4,
+    envTopColor: '#ffffff',
+    envLeftColor: '#e2e8ff',
+    envRightColor: '#d8b4fe',
+    envBottomColor: '#2a2240',
+  },
+  interior: {
+    id: 'interior',
+    label: 'Interior',
+    environmentIntensity: 0.85,
+    environmentRotationDeg: 60,
+    keyIntensity: 1.85,
+    keyAzimuthDeg: -35,
+    keyElevationDeg: 38,
+    keyColor: '#fff4e6',
+    fillIntensity: 0.9,
+    rimIntensity: 1.0,
+    rimColor: '#fde68a',
+    exposure: 0.98,
+    shadowIntensity: 0.42,
+    shadowSoftness: 3.1,
+    envTopColor: '#fff7ed',
+    envLeftColor: '#fef3c7',
+    envRightColor: '#cbd5e1',
+    envBottomColor: '#292524',
+  },
+  city: {
+    id: 'city',
+    label: 'City',
+    environmentIntensity: 1.05,
+    environmentRotationDeg: 205,
+    keyIntensity: 2.0,
+    keyAzimuthDeg: 55,
+    keyElevationDeg: 40,
+    keyColor: '#e0f2fe',
+    fillIntensity: 0.85,
+    rimIntensity: 1.8,
+    rimColor: '#38bdf8',
+    exposure: 1.02,
+    shadowIntensity: 0.5,
+    shadowSoftness: 2.0,
+    envTopColor: '#bae6fd',
+    envLeftColor: '#38bdf8',
+    envRightColor: '#f472b6',
+    envBottomColor: '#1e1b4b',
+  },
+  courtyard: {
+    id: 'courtyard',
+    label: 'Courtyard',
+    environmentIntensity: 1.1,
+    environmentRotationDeg: 95,
+    keyIntensity: 2.35,
+    keyAzimuthDeg: 25,
+    keyElevationDeg: 58,
+    keyColor: '#fef9c3',
+    fillIntensity: 0.95,
+    rimIntensity: 0.85,
+    rimColor: '#bae6fd',
+    exposure: 1.05,
+    shadowIntensity: 0.52,
+    shadowSoftness: 1.8,
+    envTopColor: '#e0f2fe',
+    envLeftColor: '#fef3c7',
+    envRightColor: '#e2e8f0',
+    envBottomColor: '#334155',
+  },
+  forest: {
+    id: 'forest',
+    label: 'Forest',
+    environmentIntensity: 0.95,
+    environmentRotationDeg: 150,
+    keyIntensity: 1.9,
+    keyAzimuthDeg: -48,
+    keyElevationDeg: 50,
+    keyColor: '#ecfccb',
+    fillIntensity: 0.85,
+    rimIntensity: 1.15,
+    rimColor: '#6ee7b7',
+    exposure: 0.96,
+    shadowIntensity: 0.45,
+    shadowSoftness: 2.8,
+    envTopColor: '#d9f99d',
+    envLeftColor: '#6ee7b7',
+    envRightColor: '#bae6fd',
+    envBottomColor: '#14532d',
+  },
+  sunrise: {
+    id: 'sunrise',
+    label: 'Sunrise',
+    environmentIntensity: 0.95,
+    environmentRotationDeg: 35,
+    keyIntensity: 2.2,
+    keyAzimuthDeg: 72,
+    keyElevationDeg: 18,
+    keyColor: '#fdba74',
+    fillIntensity: 0.7,
+    rimIntensity: 1.5,
+    rimColor: '#fda4af',
+    exposure: 1.02,
+    shadowIntensity: 0.5,
+    shadowSoftness: 2.6,
+    envTopColor: '#fed7aa',
+    envLeftColor: '#fb7185',
+    envRightColor: '#fde047',
+    envBottomColor: '#31102f',
+  },
+  sunset: {
+    id: 'sunset',
+    label: 'Sunset',
+    environmentIntensity: 0.9,
+    environmentRotationDeg: 295,
+    keyIntensity: 2.25,
+    keyAzimuthDeg: -75,
+    keyElevationDeg: 16,
+    keyColor: '#fb923c',
+    fillIntensity: 0.65,
+    rimIntensity: 1.75,
+    rimColor: '#c084fc',
+    exposure: 0.98,
+    shadowIntensity: 0.54,
+    shadowSoftness: 2.5,
+    envTopColor: '#f97316',
+    envLeftColor: '#a855f7',
+    envRightColor: '#fdba74',
+    envBottomColor: '#1e1b4b',
+  },
+  night: {
+    id: 'night',
+    label: 'Night',
+    environmentIntensity: 0.65,
+    environmentRotationDeg: 180,
+    keyIntensity: 1.45,
+    keyAzimuthDeg: 30,
+    keyElevationDeg: 32,
+    keyColor: '#93c5fd',
+    fillIntensity: 0.4,
+    rimIntensity: 2.1,
+    rimColor: '#8b5cf6',
+    exposure: 0.88,
+    shadowIntensity: 0.62,
+    shadowSoftness: 2.2,
+    envTopColor: '#1e3a8a',
+    envLeftColor: '#7c3aed',
+    envRightColor: '#0284c7',
+    envBottomColor: '#090910',
+  },
+};

@@ -1,7 +1,11 @@
 import React from 'react';
 import { Move3d, Palette, RotateCcw, Sparkles, Sun } from 'lucide-react';
 import { SliderControl } from '@/components/controls/SliderControl';
+import { LightingPanel } from '@/features/lighting/LightingPanel';
+import { MaterialsPanel } from '@/features/materials/MaterialsPanel';
 import { useAppStore, type InspectorTab } from '@/stores/useAppStore';
+import { useLightingStore } from '@/stores/useLightingStore';
+import { useMaterialsStore } from '@/stores/useMaterialsStore';
 import { useViewportStore } from '@/stores/useViewportStore';
 
 interface InspectorSection {
@@ -51,9 +55,17 @@ export const RightInspector: React.FC = () => {
   const setDeviceRotationDeg = useViewportStore((s) => s.setDeviceRotationDeg);
   const setDeviceScale = useViewportStore((s) => s.setDeviceScale);
   const resetDeviceTransform = useViewportStore((s) => s.resetDeviceTransform);
+  const resetLighting = useLightingStore((s) => s.resetLighting);
+  const resetMaterials = useMaterialsStore((s) => s.resetMaterials);
 
   const current =
     INSPECTOR_TABS.find((t) => t.id === activeTab) ?? INSPECTOR_TABS[0];
+
+  const handleResetTab = () => {
+    if (activeTab === 'transform') resetDeviceTransform();
+    else if (activeTab === 'lighting') resetLighting();
+    else if (activeTab === 'materials') resetMaterials();
+  };
 
   return (
     <aside className="flex w-72 shrink-0 flex-col border-l border-orbit-border bg-orbit-surface">
@@ -86,12 +98,12 @@ export const RightInspector: React.FC = () => {
           <h3 className="text-xs font-semibold uppercase tracking-wider text-orbit-text">
             {current.label} Inspector
           </h3>
-          {activeTab === 'transform' ? (
+          {activeTab !== 'background' ? (
             <button
               type="button"
-              onClick={resetDeviceTransform}
+              onClick={handleResetTab}
               className="flex items-center gap-1 rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted transition-colors hover:text-orbit-text"
-              title="Reset device pose"
+              title={`Reset ${current.label}`}
             >
               <RotateCcw className="h-2.5 w-2.5" />
               Reset
@@ -189,6 +201,14 @@ export const RightInspector: React.FC = () => {
                 onChange={setDeviceScale}
               />
             </div>
+          </div>
+        ) : activeTab === 'lighting' ? (
+          <div className="mt-3">
+            <LightingPanel />
+          </div>
+        ) : activeTab === 'materials' ? (
+          <div className="mt-3">
+            <MaterialsPanel />
           </div>
         ) : (
           <div className="mt-3 rounded-md border border-orbit-border-subtle bg-orbit-panel p-3">

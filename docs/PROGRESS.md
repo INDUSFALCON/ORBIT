@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 5 — Video Importer (Complete) → Starting Milestone 6 (Lighting and Materials)  
-**Status:** Milestone 5 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
+**Current Milestone:** Milestone 6 — Lighting and Materials (Complete) → Starting Milestone 7 (Background Studio)  
+**Status:** Milestone 6 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
 **Last Updated:** 2026-12-16
 
 ---
@@ -45,7 +45,13 @@
   - [x] Extended `useScreenTexture` to bind `THREE.VideoTexture` with `loadedmetadata`, `timeupdate`, `ended`, and codec error reporting
   - [x] Added MP4/MOV import and Video Playback transport/scrubber controls to `MediaPanel`
   - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
-- [ ] **Milestone 6 — Lighting and Materials** (In Progress)
+- [x] **Milestone 6 — Lighting and Materials**
+  - [x] Implemented `useLightingStore` and all 8 lighting presets (`Studio`, `Interior`, `City`, `Courtyard`, `Forest`, `Sunrise`, `Sunset`, `Night`)
+  - [x] Wired real-time key azimuth/elevation, key/fill/rim intensities & colors, environment intensity/rotation, exposure, and shadow intensity/softness in `StagingLights`
+  - [x] Implemented `useMaterialsStore` and 6 hardware finish presets (`Black Ti`, `Natural Ti`, `White Ti`, `Desert Ti`, `Stealth`, `Chrome`)
+  - [x] Built `LightingPanel` and `MaterialsPanel` in Right Inspector
+  - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
+- [ ] **Milestone 7 — Background Studio** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**
