@@ -43,7 +43,8 @@ function createMainWindow(): void {
             if (!window.orbitAPI) throw new Error('window.orbitAPI missing');
             const info = await window.orbitAPI.app.getInfo();
             const rootHtml = document.getElementById('root')?.innerHTML ?? '';
-            return { info, hasRootContent: rootHtml.length > 0 };
+            const hasCanvas = document.querySelector('canvas') !== null;
+            return { info, hasRootContent: rootHtml.length > 0, hasCanvas };
           })()
         `);
         console.log('SMOKE_TEST_PASS', JSON.stringify(result));

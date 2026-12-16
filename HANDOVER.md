@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 1 Complete → Starting Milestone 2 (3D Viewport)
+**Current Milestone:** Milestone 2 Complete → Starting Milestone 3 (iPhone 17 Pro Model)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 1 is complete and verified. ORBIT launches cleanly as a sandboxed Electron desktop application with a dark studio shell, custom frameless window controls, and typed IPC communication.
+Milestone 2 is complete and verified. ORBIT renders an interactive Three.js / React Three Fiber 3D viewport inside Electron with smooth `OrbitControls`, camera preset interpolation, studio IBL lighting, contact shadows, toggleable grid, and live `Pose` inspector controls driving an iPhone-proportioned calibration proxy.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`

@@ -12,11 +12,15 @@ import {
 } from 'lucide-react';
 import { orbitClient } from '@/services/orbitApi';
 import { useAppStore } from '@/stores/useAppStore';
+import { useViewportStore } from '@/stores/useViewportStore';
 
 export const TopToolbar: React.FC = () => {
   const projectName = useAppStore((s) => s.projectName);
   const isMaximized = useAppStore((s) => s.isMaximized);
   const setIsMaximized = useAppStore((s) => s.setIsMaximized);
+  const resetCamera = useViewportStore((s) => s.resetCamera);
+  const toggleGrid = useViewportStore((s) => s.toggleGrid);
+  const showGrid = useViewportStore((s) => s.showGrid);
 
   const handleToggleMaximize = async () => {
     const maximized = await orbitClient.toggleMaximizeWindow();
@@ -43,12 +47,12 @@ export const TopToolbar: React.FC = () => {
             {projectName}
           </span>
           <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-dim">
-            M1 Shell
+            M2 Viewport
           </span>
         </div>
       </div>
 
-      {/* Center: History & View Actions (Disabled until respective milestones) */}
+      {/* Center: History & View Actions */}
       <div className="app-no-drag flex items-center gap-1">
         <button
           type="button"
@@ -71,12 +75,25 @@ export const TopToolbar: React.FC = () => {
 
         <button
           type="button"
-          disabled
-          title="Camera View Controls — Planned (Milestone 2)"
-          className="flex h-7 cursor-not-allowed items-center gap-1.5 rounded px-2 text-xs text-orbit-dim/60"
+          onClick={resetCamera}
+          title="Reset camera to Hero angle"
+          className="flex h-7 items-center gap-1.5 rounded px-2 text-xs text-orbit-muted transition-colors hover:bg-orbit-elevated hover:text-orbit-text"
         >
           <Eye className="h-3.5 w-3.5" />
-          <span>View</span>
+          <span>Reset View</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleGrid}
+          title="Toggle floor grid"
+          className={`flex h-7 items-center rounded px-2 text-xs transition-colors ${
+            showGrid
+              ? 'bg-orbit-accent-soft text-orbit-accent'
+              : 'text-orbit-muted hover:bg-orbit-elevated hover:text-orbit-text'
+          }`}
+        >
+          Grid
         </button>
       </div>
 

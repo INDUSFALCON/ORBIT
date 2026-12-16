@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 2 — 3D Viewport)
+- Integrated Three.js, React Three Fiber, and Drei into the viewport (`OrbitScene`, `CameraRig`, `StagingLights`, `DeviceStagePlaceholder`, `ViewportCanvas`).
+- Added smooth camera preset transitions (`Hero`, `Front`, `Back`, `Left`, `Right`, `Angled`), `OrbitControls` damping, reset view, and toggleable floor grid.
+- Added offline procedural studio IBL lighting (`Lightformer` panels), key/fill/rim lights, and `ContactShadows`.
+- Wired real-time `Pose` Inspector controls (`SliderControl` for Position X/Y/Z, Rotation Pitch/Yaw/Roll, Uniform Scale, Reset).
+- Extended Electron automated smoke test to verify `<canvas>` WebGL mounting (`hasCanvas: true`).
+
 ### Added (Milestone 1 — Desktop Application Foundation)
 - Initialized `package.json` with Electron 45.7.0, React 19.3.1, TypeScript 7.0.2, Vite 8.4.4, Tailwind CSS 3.4, Zustand 5.1, and Lucide Icons.
 - Implemented secure Electron main process (`electron/main.ts`) with `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, CSP headers, and sender validation (`electron/ipc/validators.ts`).
