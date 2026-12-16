@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-electron/
+out/
+release/
+build/
+
+# Logs and runtime data
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temporary renders, exports, and user media
+tmp/
+temp/
+renders/
+exports/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mockup
+
+# Unverified / scratch 3D models (do not commit third-party models until licensed & verified)
+scratch/
+*.blend
+*.blend1
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
