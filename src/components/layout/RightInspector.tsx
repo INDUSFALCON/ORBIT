@@ -1,0 +1,97 @@
+import React from 'react';
+import { Move3d, Palette, Sparkles, Sun } from 'lucide-react';
+import { useAppStore, type InspectorTab } from '@/stores/useAppStore';
+
+interface InspectorSection {
+  id: InspectorTab;
+  label: string;
+  milestone: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const INSPECTOR_TABS: InspectorSection[] = [
+  {
+    id: 'transform',
+    label: 'Pose',
+    milestone: 'M3',
+    description: 'Device position, rotation, scale, and camera angle presets.',
+    icon: Move3d,
+  },
+  {
+    id: 'lighting',
+    label: 'Light',
+    milestone: 'M6',
+    description: 'Studio/City/Night environment presets, key/fill/rim lights, and exposure.',
+    icon: Sun,
+  },
+  {
+    id: 'materials',
+    label: 'Mat',
+    milestone: 'M6',
+    description: 'Titanium frame finish, roughness, glass reflection, and screen brightness.',
+    icon: Sparkles,
+  },
+  {
+    id: 'background',
+    label: 'BG',
+    milestone: 'M7',
+    description: 'Solid, gradient, aurora, mesh, spotlight, horizon, and HDRI backdrops.',
+    icon: Palette,
+  },
+];
+
+export const RightInspector: React.FC = () => {
+  const activeTab = useAppStore((s) => s.activeInspectorTab);
+  const setActiveTab = useAppStore((s) => s.setActiveInspectorTab);
+  const current =
+    INSPECTOR_TABS.find((t) => t.id === activeTab) ?? INSPECTOR_TABS[0];
+
+  return (
+    <aside className="flex w-72 shrink-0 flex-col border-l border-orbit-border bg-orbit-surface">
+      {/* Segmented Tabs */}
+      <div className="grid grid-cols-4 gap-1 border-b border-orbit-border p-2">
+        {INSPECTOR_TABS.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = tab.id === activeTab;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex flex-col items-center justify-center gap-1 rounded py-1.5 text-[10px] font-medium transition-colors ${
+                isActive
+                  ? 'bg-orbit-accent-soft text-orbit-accent ring-1 ring-orbit-accent/30'
+                  : 'text-orbit-muted hover:bg-orbit-elevated hover:text-orbit-text'
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Inspector Content */}
+      <div className="flex-1 overflow-y-auto p-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-orbit-text">
+            {current.label} Inspector
+          </h3>
+          <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted">
+            Planned · {current.milestone}
+          </span>
+        </div>
+
+        <div className="mt-3 rounded-md border border-orbit-border-subtle bg-orbit-panel p-3">
+          <p className="text-xs leading-relaxed text-orbit-muted">
+            {current.description}
+          </p>
+          <p className="mt-2 text-[11px] text-orbit-dim">
+            No simulated controls are shown before {current.milestone} is wired to the 3D scene.
+          </p>
+        </div>
+      </div>
+    </aside>
+  );
+};

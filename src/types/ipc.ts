@@ -1,0 +1,30 @@
+export interface AppInfo {
+  name: string;
+  version: string;
+  electronVersion: string;
+  platform: string;
+  isPackaged: boolean;
+}
+
+export interface WindowStatePayload {
+  isMaximized: boolean;
+}
+
+export interface OrbitAPI {
+  app: {
+    getInfo: () => Promise<AppInfo>;
+  };
+  window: {
+    minimize: () => Promise<void>;
+    toggleMaximize: () => Promise<WindowStatePayload>;
+    close: () => Promise<void>;
+    isMaximized: () => Promise<boolean>;
+    onMaximizedChange: (callback: (isMaximized: boolean) => void) => () => void;
+  };
+}
+
+declare global {
+  interface Window {
+    orbitAPI?: OrbitAPI;
+  }
+}

@@ -1,0 +1,131 @@
+import React from 'react';
+import {
+  Download,
+  Eye,
+  Minus,
+  Orbit,
+  Redo2,
+  Square,
+  Copy,
+  Undo2,
+  X,
+} from 'lucide-react';
+import { orbitClient } from '@/services/orbitApi';
+import { useAppStore } from '@/stores/useAppStore';
+
+export const TopToolbar: React.FC = () => {
+  const projectName = useAppStore((s) => s.projectName);
+  const isMaximized = useAppStore((s) => s.isMaximized);
+  const setIsMaximized = useAppStore((s) => s.setIsMaximized);
+
+  const handleToggleMaximize = async () => {
+    const maximized = await orbitClient.toggleMaximizeWindow();
+    setIsMaximized(maximized);
+  };
+
+  return (
+    <header className="app-drag flex h-11 shrink-0 items-center justify-between border-b border-orbit-border bg-orbit-surface px-3 select-none">
+      {/* Left: Brand + Project Name */}
+      <div className="app-no-drag flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-orbit-accent-soft text-orbit-accent ring-1 ring-orbit-accent/30">
+            <Orbit className="h-3.5 w-3.5" />
+          </div>
+          <span className="text-xs font-semibold tracking-wider text-orbit-text">
+            ORBIT
+          </span>
+        </div>
+
+        <span className="h-3.5 w-px bg-orbit-border" />
+
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium text-orbit-muted">
+            {projectName}
+          </span>
+          <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-dim">
+            M1 Shell
+          </span>
+        </div>
+      </div>
+
+      {/* Center: History & View Actions (Disabled until respective milestones) */}
+      <div className="app-no-drag flex items-center gap-1">
+        <button
+          type="button"
+          disabled
+          title="Undo — Planned (Scene history)"
+          className="flex h-7 w-7 cursor-not-allowed items-center justify-center rounded text-orbit-dim/60"
+        >
+          <Undo2 className="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          disabled
+          title="Redo — Planned (Scene history)"
+          className="flex h-7 w-7 cursor-not-allowed items-center justify-center rounded text-orbit-dim/60"
+        >
+          <Redo2 className="h-3.5 w-3.5" />
+        </button>
+
+        <span className="mx-1.5 h-3.5 w-px bg-orbit-border" />
+
+        <button
+          type="button"
+          disabled
+          title="Camera View Controls — Planned (Milestone 2)"
+          className="flex h-7 cursor-not-allowed items-center gap-1.5 rounded px-2 text-xs text-orbit-dim/60"
+        >
+          <Eye className="h-3.5 w-3.5" />
+          <span>View</span>
+        </button>
+      </div>
+
+      {/* Right: Export CTA + Native Window Controls */}
+      <div className="app-no-drag flex items-center gap-2">
+        <button
+          type="button"
+          disabled
+          title="Export Image / Video — Planned (Milestones 9–10)"
+          className="flex h-7 cursor-not-allowed items-center gap-1.5 rounded-md border border-orbit-border bg-orbit-panel px-2.5 text-xs font-medium text-orbit-dim"
+        >
+          <Download className="h-3.5 w-3.5" />
+          <span>Export</span>
+          <span className="text-[10px] text-orbit-dim/70">M9</span>
+        </button>
+
+        <span className="mx-1 h-4 w-px bg-orbit-border" />
+
+        <div className="flex items-center">
+          <button
+            type="button"
+            onClick={() => void orbitClient.minimizeWindow()}
+            aria-label="Minimize window"
+            className="flex h-8 w-9 items-center justify-center rounded text-orbit-muted transition-colors hover:bg-orbit-elevated hover:text-orbit-text"
+          >
+            <Minus className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleToggleMaximize()}
+            aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
+            className="flex h-8 w-9 items-center justify-center rounded text-orbit-muted transition-colors hover:bg-orbit-elevated hover:text-orbit-text"
+          >
+            {isMaximized ? (
+              <Copy className="h-3 w-3" />
+            ) : (
+              <Square className="h-3 w-3" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => void orbitClient.closeWindow()}
+            aria-label="Close window"
+            className="flex h-8 w-9 items-center justify-center rounded text-orbit-muted transition-colors hover:bg-red-500/80 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+};

@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 0 — Project Initialization  
-**Status:** Complete (awaiting user approval before starting Milestone 1)  
+**Current Milestone:** Milestone 1 — Desktop Application Foundation (Complete) → Starting Milestone 2  
+**Status:** Milestone 1 verified (typecheck, Vite + Electron build, and Electron smoke test passed)  
 **Last Updated:** 2026-12-16
 
 ---
@@ -10,13 +10,17 @@
 
 - [x] **Milestone 0 — Project Initialization**
   - [x] Inspect local directory `G:\MyVibeCode\ORBIT`
-  - [x] Inspect installed tools (`Node.js v26.13.0`, `npm 12.2.2`, `Git 2.55.0`; noted missing `Blender` & `FFmpeg`)
+  - [x] Inspect installed tools (`Node.js v26.13.0`, `npm 12.2.2`, `Git 2.55.0`; noted `Blender` at `D:\SteamLibrary\steamapps\common\Blender\blender.exe`, `FFmpeg` missing)
   - [x] Inspect Git & GitHub remote (`https://github.com/INDUSFALCON/ORBIT.git`, empty remote, `main` branch)
   - [x] Create `.gitignore`
   - [x] Create canonical documentation (`README.md`, `AGENTS.md`, `HANDOVER.md`, `CHANGELOG.md`, `docs/*`)
-  - [ ] User review and approval of Milestone 0 plan (blocking Milestone 1)
-- [ ] **Milestone 1 — Desktop Application Foundation**
-- [ ] **Milestone 2 — 3D Viewport**
+  - [x] User review and approval to proceed autonomously
+- [x] **Milestone 1 — Desktop Application Foundation**
+  - [x] Initialize `package.json`, TypeScript configs (`tsconfig.json`, `tsconfig.node.json`), Vite (`vite.config.mts`), Tailwind CSS (`tailwind.config.cjs`)
+  - [x] Implement secure Electron main (`electron/main.ts`), sandboxed preload (`electron/preload.ts`), and validated IPC (`electron/ipc/`)
+  - [x] Build dark studio layout shell (`TopToolbar`, `LeftSidebar`, `RightInspector`, `BottomTimelineShell`, `ViewportPlaceholder`)
+  - [x] Verify `npm run build` (`tsc` + Vite) and Electron `ORBIT_SMOKE_TEST=1` (`SMOKE_TEST_PASS` on Electron 45.7.0)
+- [ ] **Milestone 2 — 3D Viewport** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**

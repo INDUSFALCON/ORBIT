@@ -1,25 +1,21 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 0 — Project Initialization (Awaiting User Approval)
+**Current Milestone:** Milestone 1 Complete → Starting Milestone 2 (3D Viewport)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 0 environment inspection and initial planning/documentation have been completed. No npm packages have been installed and no application source code has been generated yet, per Milestone 0 rules.
+Milestone 1 is complete and verified. ORBIT launches cleanly as a sandboxed Electron desktop application with a dark studio shell, custom frameless window controls, and typed IPC communication.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`
 - **OS:** Microsoft Windows 10 Pro (x64, Build 19045)
 - **GPU:** NVIDIA GeForce RTX 2060 SUPER
-- **Node.js:** `v26.13.0`
-- **npm:** `12.2.2`
-- **Git:** `2.55.0.windows.5`
-- **Git Remote:** `origin` -> `https://github.com/INDUSFALCON/ORBIT.git` (empty repository, 0 commits, tracking `main`)
-- **Missing Tools:**
-  - `blender` — not installed or not in `PATH` (required before/during Milestone 3)
-  - `ffmpeg` — not installed or not in `PATH` (required before/during Milestone 10)
+- **Node.js:** `v26.13.0` / **npm:** `12.2.2` / **Git:** `2.55.0.windows.5`
+- **Blender:** `D:\SteamLibrary\steamapps\common\Blender\blender.exe`
+- **Missing Tools:** `ffmpeg` (not found in `PATH` or default paths; needed by Milestone 10)
 
 ---
 
