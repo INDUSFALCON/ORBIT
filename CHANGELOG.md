@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 7 — Background Studio)
+- Implemented `BackgroundRig`, `useBackgroundStore`, and `BackgroundPanel` supporting 9 backdrop modes: Solid, Linear, Radial, Mesh, Aurora, Spotlight, Horizon, Custom Image, and HDRI/EXR (`RGBELoader` / `EXRLoader`) with Darken, Rotation, Scale, and Offset controls.
+- Added curated studio moods in `ScenePanel` (`LeftSidebar` -> `Scene`).
+
 ### Added (Milestone 6 — Lighting and Materials)
 - Added 8 studio lighting presets (`Studio`, `Interior`, `City`, `Courtyard`, `Forest`, `Sunrise`, `Sunset`, `Night`) and real-time key/fill/rim/exposure/shadow controls (`useLightingStore`, `LightingPanel`, `StagingLights`).
 - Added 6 titanium/chassis material presets and real-time frame color, roughness, metalness, glass reflectivity, screen brightness, and lens controls (`useMaterialsStore`, `MaterialsPanel`).

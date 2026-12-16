@@ -2,6 +2,7 @@ import React from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CAMERA_PRESETS } from '@/types/scene';
+import { BackgroundRig } from './BackgroundRig';
 import { CameraRig } from './CameraRig';
 import { StagingLights } from './StagingLights';
 import { DeviceRig } from './DeviceRig';
@@ -19,12 +20,13 @@ export const OrbitScene: React.FC = () => {
       }}
       gl={{
         antialias: true,
+        alpha: true,
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.0,
       }}
       className="h-full w-full"
     >
-      <color attach="background" args={['#0d0d14']} />
+      <BackgroundRig />
       <StagingLights />
       <DeviceRig />
       <CameraRig />

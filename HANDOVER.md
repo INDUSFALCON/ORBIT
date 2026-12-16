@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 6 Complete → Starting Milestone 7 (Background Studio)
+**Current Milestone:** Milestone 7 Complete → Starting Milestone 8 (Animation Timeline)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 6 is complete and verified. ORBIT features 8 environment lighting presets, full 3-point light & exposure/shadow controls, and a real-time Materials Studio for device finishes, glass reflections, screen brightness, and camera optics.
+Milestone 7 is complete and verified. ORBIT renders all 9 background types (Solid, Linear, Radial, Mesh, Aurora, Spotlight, Horizon, Custom Image, and HDRI/EXR) inside the WebGL scene with live palette, transform, and darken controls.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`

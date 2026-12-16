@@ -1,9 +1,11 @@
 import React from 'react';
 import { Move3d, Palette, RotateCcw, Sparkles, Sun } from 'lucide-react';
 import { SliderControl } from '@/components/controls/SliderControl';
+import { BackgroundPanel } from '@/features/background/BackgroundPanel';
 import { LightingPanel } from '@/features/lighting/LightingPanel';
 import { MaterialsPanel } from '@/features/materials/MaterialsPanel';
 import { useAppStore, type InspectorTab } from '@/stores/useAppStore';
+import { useBackgroundStore } from '@/stores/useBackgroundStore';
 import { useLightingStore } from '@/stores/useLightingStore';
 import { useMaterialsStore } from '@/stores/useMaterialsStore';
 import { useViewportStore } from '@/stores/useViewportStore';
@@ -57,6 +59,7 @@ export const RightInspector: React.FC = () => {
   const resetDeviceTransform = useViewportStore((s) => s.resetDeviceTransform);
   const resetLighting = useLightingStore((s) => s.resetLighting);
   const resetMaterials = useMaterialsStore((s) => s.resetMaterials);
+  const resetBackground = useBackgroundStore((s) => s.resetBackground);
 
   const current =
     INSPECTOR_TABS.find((t) => t.id === activeTab) ?? INSPECTOR_TABS[0];
@@ -65,6 +68,7 @@ export const RightInspector: React.FC = () => {
     if (activeTab === 'transform') resetDeviceTransform();
     else if (activeTab === 'lighting') resetLighting();
     else if (activeTab === 'materials') resetMaterials();
+    else if (activeTab === 'background') resetBackground();
   };
 
   return (
@@ -98,21 +102,15 @@ export const RightInspector: React.FC = () => {
           <h3 className="text-xs font-semibold uppercase tracking-wider text-orbit-text">
             {current.label} Inspector
           </h3>
-          {activeTab !== 'background' ? (
-            <button
-              type="button"
-              onClick={handleResetTab}
-              className="flex items-center gap-1 rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted transition-colors hover:text-orbit-text"
-              title={`Reset ${current.label}`}
-            >
-              <RotateCcw className="h-2.5 w-2.5" />
-              Reset
-            </button>
-          ) : (
-            <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted">
-              Planned · {current.milestone}
-            </span>
-          )}
+          <button
+            type="button"
+            onClick={handleResetTab}
+            className="flex items-center gap-1 rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted transition-colors hover:text-orbit-text"
+            title={`Reset ${current.label}`}
+          >
+            <RotateCcw className="h-2.5 w-2.5" />
+            Reset
+          </button>
         </div>
 
         {activeTab === 'transform' ? (
@@ -211,13 +209,8 @@ export const RightInspector: React.FC = () => {
             <MaterialsPanel />
           </div>
         ) : (
-          <div className="mt-3 rounded-md border border-orbit-border-subtle bg-orbit-panel p-3">
-            <p className="text-xs leading-relaxed text-orbit-muted">
-              {current.description}
-            </p>
-            <p className="mt-2 text-[11px] text-orbit-dim">
-              No simulated controls are shown before {current.milestone} is wired to the 3D scene.
-            </p>
+          <div className="mt-3">
+            <BackgroundPanel />
           </div>
         )}
       </div>
