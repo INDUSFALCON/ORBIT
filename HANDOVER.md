@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 2 Complete → Starting Milestone 3 (iPhone 17 Pro Model)
+**Current Milestone:** Milestone 3 Complete → Starting Milestone 4 (Screenshot Importer)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 2 is complete and verified. ORBIT renders an interactive Three.js / React Three Fiber 3D viewport inside Electron with smooth `OrbitControls`, camera preset interpolation, studio IBL lighting, contact shadows, toggleable grid, and live `Pose` inspector controls driving an iPhone-proportioned calibration proxy.
+Milestone 3 is complete and verified. ORBIT provides a secure `orbit-media://` protocol, native file dialog IPC, a Blender preparation script (`scripts/blender_prepare_device.py`), a normalized GLB/GLTF loader with screen-mesh selection, and a UV-calibrated device chassis ready for screen textures. Note: neither Sketchfab CC BY 4.0 GLB has been downloaded yet (Sketchfab requires user login); users can drop a prepared `iphone-17-pro.glb` into `public/models/` or load any `.glb`/`.gltf` directly via the Device panel.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`

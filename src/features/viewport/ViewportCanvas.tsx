@@ -3,6 +3,7 @@ import { Grid3x3, RotateCcw } from 'lucide-react';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { OrbitScene } from '@/three/OrbitScene';
 import { CAMERA_PRESETS, type CameraPresetId } from '@/types/scene';
+import { useDeviceStore } from '@/stores/useDeviceStore';
 import { useViewportStore } from '@/stores/useViewportStore';
 
 const PRESET_ORDER: CameraPresetId[] = [
@@ -20,6 +21,7 @@ export const ViewportCanvas: React.FC = () => {
   const applyCameraPreset = useViewportStore((s) => s.applyCameraPreset);
   const resetCamera = useViewportStore((s) => s.resetCamera);
   const toggleGrid = useViewportStore((s) => s.toggleGrid);
+  const modelName = useDeviceStore((s) => s.modelName);
 
   return (
     <main className="relative flex flex-1 overflow-hidden bg-orbit-bg">
@@ -37,9 +39,9 @@ export const ViewportCanvas: React.FC = () => {
         </span>
       </div>
 
-      {/* Top-Right Calibration Proxy Notice */}
+      {/* Top-Right Active Device Badge */}
       <div className="pointer-events-none absolute right-4 top-3 rounded-md border border-orbit-border bg-orbit-surface/85 px-2.5 py-1 text-[10px] font-medium text-orbit-muted backdrop-blur select-none">
-        Calibration Proxy · iPhone 17 Pro model in M3
+        {modelName}
       </div>
 
       {/* Bottom-Center Floating Camera Preset Bar */}

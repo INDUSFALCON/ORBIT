@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { CAMERA_PRESETS } from '@/types/scene';
 import { CameraRig } from './CameraRig';
 import { StagingLights } from './StagingLights';
-import { DeviceStagePlaceholder } from './DeviceStagePlaceholder';
+import { DeviceRig } from './DeviceRig';
 
 export const OrbitScene: React.FC = () => {
   return (
@@ -26,7 +26,7 @@ export const OrbitScene: React.FC = () => {
     >
       <color attach="background" args={['#0d0d14']} />
       <StagingLights />
-      <DeviceStagePlaceholder />
+      <DeviceRig />
       <CameraRig />
     </Canvas>
   );

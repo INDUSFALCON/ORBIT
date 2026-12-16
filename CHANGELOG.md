@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 3 — Device Model Pipeline)
+- Verified CC BY 4.0 licensing metadata for Ranguel and PikkmeStudios iPhone 17 Pro candidates in `docs/ASSET_LICENSES.md`.
+- Implemented scoped `orbit-media://` protocol with HTTP `Range` support and validated native file dialogs (`electron/ipc/mediaHandlers.ts`, `electron/services/mediaRegistry.ts`).
+- Added Blender 5.3 device preparation CLI script (`scripts/blender_prepare_device.py`).
+- Implemented `DeviceRig`, `GLBDeviceModel`, `CalibrationDeviceMesh`, `useDeviceStore`, and `DevicePanel` supporting custom `.glb`/`.gltf` loading, display-mesh assignment, and a UV-calibrated iPhone-proportioned fallback chassis.
+
 ### Added (Milestone 2 — 3D Viewport)
 - Integrated Three.js, React Three Fiber, and Drei into the viewport (`OrbitScene`, `CameraRig`, `StagingLights`, `DeviceStagePlaceholder`, `ViewportCanvas`).
 - Added smooth camera preset transitions (`Hero`, `Front`, `Back`, `Left`, `Right`, `Angled`), `OrbitControls` damping, reset view, and toggleable floor grid.

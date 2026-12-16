@@ -1,5 +1,11 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
-import type { AppInfo, OrbitAPI, WindowStatePayload } from '../src/types/ipc';
+import type {
+  AppInfo,
+  MediaDialogKind,
+  OrbitAPI,
+  SelectedMediaFile,
+  WindowStatePayload,
+} from '../src/types/ipc';
 
 const CHANNELS = {
   APP_GET_INFO: 'orbit:app:get-info',
@@ -8,6 +14,8 @@ const CHANNELS = {
   WINDOW_CLOSE: 'orbit:window:close',
   WINDOW_IS_MAXIMIZED: 'orbit:window:is-maximized',
   WINDOW_MAXIMIZED_CHANGED: 'orbit:window:maximized-changed',
+  MEDIA_OPEN_DIALOG: 'orbit:media:open-dialog',
+  MEDIA_CHECK_BUNDLED_ASSET: 'orbit:media:check-bundled-asset',
 } as const;
 
 const orbitAPI: OrbitAPI = Object.freeze({
@@ -29,6 +37,12 @@ const orbitAPI: OrbitAPI = Object.freeze({
         ipcRenderer.removeListener(CHANNELS.WINDOW_MAXIMIZED_CHANGED, listener);
       };
     },
+  }),
+  media: Object.freeze({
+    openDialog: (kind: MediaDialogKind): Promise<SelectedMediaFile | null> =>
+      ipcRenderer.invoke(CHANNELS.MEDIA_OPEN_DIALOG, kind),
+    checkBundledAsset: (relativePath: string): Promise<boolean> =>
+      ipcRenderer.invoke(CHANNELS.MEDIA_CHECK_BUNDLED_ASSET, relativePath),
   }),
 });
 

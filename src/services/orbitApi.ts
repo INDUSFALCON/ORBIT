@@ -1,4 +1,9 @@
-import type { AppInfo, OrbitAPI } from '@/types/ipc';
+import type {
+  AppInfo,
+  MediaDialogKind,
+  OrbitAPI,
+  SelectedMediaFile,
+} from '@/types/ipc';
 
 function getBridge(): OrbitAPI | null {
   return typeof window !== 'undefined' && window.orbitAPI ? window.orbitAPI : null;
@@ -44,5 +49,17 @@ export const orbitClient = {
     const api = getBridge();
     if (!api) return () => {};
     return api.window.onMaximizedChange(callback);
+  },
+
+  async openMediaDialog(kind: MediaDialogKind): Promise<SelectedMediaFile | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.media.openDialog(kind);
+  },
+
+  async checkBundledAsset(relativePath: string): Promise<boolean> {
+    const api = getBridge();
+    if (!api) return false;
+    return api.media.checkBundledAsset(relativePath);
   },
 };

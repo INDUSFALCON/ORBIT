@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 2 — 3D Viewport (Complete) → Starting Milestone 3 (iPhone 17 Pro Model)  
-**Status:** Milestone 2 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
+**Current Milestone:** Milestone 3 — iPhone 17 Pro Model Pipeline (Complete) → Starting Milestone 4 (Screenshot Importer)  
+**Status:** Milestone 3 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
 **Last Updated:** 2026-12-16
 
 ---
@@ -27,7 +27,14 @@
   - [x] Implement `ViewportCanvas` HUD + bottom floating camera preset bar (`Hero`, `Front`, `Back`, `Left`, `Right`, `Angled`, `Reset`, `Grid`)
   - [x] Wire live `Pose` Inspector sliders (`Position`, `Rotation`, `Scale`, `Reset`) and toolbar `Reset View` / `Grid`
   - [x] Verify `npm run build` and Electron smoke test (`hasCanvas: true`)
-- [ ] **Milestone 3 — iPhone 17 Pro Model** (In Progress)
+- [x] **Milestone 3 — iPhone 17 Pro Model**
+  - [x] Verified CC BY 4.0 license metadata via Sketchfab API for Ranguel and PikkmeStudios candidates in `docs/ASSET_LICENSES.md`
+  - [x] Implemented scoped `orbit-media://` custom protocol with Range support and native file dialog IPC (`electron/services/mediaRegistry.ts`, `electron/ipc/mediaHandlers.ts`)
+  - [x] Created Blender 5.3 asset normalization & GLB export script (`scripts/blender_prepare_device.py`)
+  - [x] Implemented `DeviceRig`, `GLBDeviceModel` (auto-normalize + mesh screen selector + disposal), and `CalibrationDeviceMesh` (titanium frame, side buttons, triple rear lenses, front glass, UV-clean `[0..1]` rounded screen)
+  - [x] Built `DevicePanel` in Left Sidebar for loading custom `.glb`/`.gltf` models and selecting display surface mesh
+  - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
+- [ ] **Milestone 4 — Screenshot Importer** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**

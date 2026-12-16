@@ -1,6 +1,20 @@
-import { app, BrowserWindow, shell } from 'electron';
+import { app, BrowserWindow, protocol, shell } from 'electron';
 import path from 'node:path';
 import { IPC_CHANNELS, registerAppHandlers } from './ipc/appHandlers';
+import { registerMediaHandlers, registerMediaProtocol } from './ipc/mediaHandlers';
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'orbit-media',
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      stream: true,
+      corsEnabled: true,
+    },
+  },
+]);
 
 const isDev = !app.isPackaged && Boolean(process.env.VITE_DEV_SERVER_URL);
 
@@ -92,7 +106,9 @@ function createMainWindow(): void {
 }
 
 app.whenReady().then(() => {
+  registerMediaProtocol();
   registerAppHandlers(() => mainWindow, isDev);
+  registerMediaHandlers(() => mainWindow, isDev);
   createMainWindow();
 
   app.on('activate', () => {

@@ -10,6 +10,16 @@ export interface WindowStatePayload {
   isMaximized: boolean;
 }
 
+export type MediaDialogKind = 'model' | 'image' | 'video' | 'hdri';
+
+export interface SelectedMediaFile {
+  filePath: string;
+  mediaUrl: string;
+  fileName: string;
+  extension: string;
+  sizeBytes: number;
+}
+
 export interface OrbitAPI {
   app: {
     getInfo: () => Promise<AppInfo>;
@@ -20,6 +30,10 @@ export interface OrbitAPI {
     close: () => Promise<void>;
     isMaximized: () => Promise<boolean>;
     onMaximizedChange: (callback: (isMaximized: boolean) => void) => () => void;
+  };
+  media: {
+    openDialog: (kind: MediaDialogKind) => Promise<SelectedMediaFile | null>;
+    checkBundledAsset: (relativePath: string) => Promise<boolean>;
   };
 }
 
