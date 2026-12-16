@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 7 — Background Studio (Complete) → Starting Milestone 8 (Animation Timeline)  
-**Status:** Milestone 7 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
+**Current Milestone:** Milestone 8 — Animation Timeline (Complete) → Starting Milestone 9 (High-Resolution Image Export)  
+**Status:** Milestone 8 verified (`vitest`, `tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
 **Last Updated:** 2026-12-16
 
 ---
@@ -55,7 +55,13 @@
   - [x] Implemented `useBackgroundStore` and `BackgroundRig` fullscreen GLSL backdrop shader supporting Solid, Linear, Radial, Mesh, Aurora, Spotlight, Horizon, Custom Image, and Equirectangular HDRI/EXR (`RGBELoader`/`EXRLoader`)
   - [x] Built `BackgroundPanel` (Right Inspector `BG`) and `ScenePanel` (Left Sidebar `Scene` curated studio moods)
   - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
-- [ ] **Milestone 8 — Animation Timeline** (In Progress)
+- [x] **Milestone 8 — Animation Timeline**
+  - [x] Installed `gsap` and `vitest`
+  - [x] Implemented `src/types/animation.ts`, `src/utils/keyframeEvaluator.ts` (Linear, Ease In/Out/InOut, Expo Out, Back Out), and unit tests (`src/utils/keyframeEvaluator.test.ts`, 4/4 passing)
+  - [x] Implemented `useTimelineStore`, `cameraBridge`, and `TimelineSceneSync` (60 FPS deterministic evaluation + screen video playback sync)
+  - [x] Built `TimelinePanel` (transport controls, frame stepping, loop, video sync, duration/FPS selectors, keyframe diamonds, easing & value editor) and `AnimationPanel` (4 motion presets + per-track keyframing)
+  - [x] Verified `npm test`, `npm run build`, and Electron smoke test (`hasCanvas: true`)
+- [ ] **Milestone 9 — High-Resolution Image Export** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**

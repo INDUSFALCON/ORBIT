@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 8 — Animation Timeline)
+- Implemented deterministic keyframe evaluation engine (`src/utils/keyframeEvaluator.ts`, `src/types/animation.ts`) with Vitest unit test coverage (`npm test`).
+- Built `useTimelineStore`, `cameraBridge`, and `TimelineSceneSync` animating device transforms, camera pose, lighting, background, and synchronized screen video playback.
+- Replaced the bottom timeline placeholder with `TimelinePanel` and added `AnimationPanel` motion presets (`Hero Float`, `360° Spin`, `Expo Zoom Reveal`, `Cinematic Dolly Sweep`).
+
 ### Added (Milestone 7 — Background Studio)
 - Implemented `BackgroundRig`, `useBackgroundStore`, and `BackgroundPanel` supporting 9 backdrop modes: Solid, Linear, Radial, Mesh, Aurora, Spotlight, Horizon, Custom Image, and HDRI/EXR (`RGBELoader` / `EXRLoader`) with Darken, Rotation, Scale, and Offset controls.
 - Added curated studio moods in `ScenePanel` (`LeftSidebar` -> `Scene`).

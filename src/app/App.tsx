@@ -3,7 +3,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { TopToolbar } from '@/components/layout/TopToolbar';
 import { LeftSidebar } from '@/components/layout/LeftSidebar';
 import { RightInspector } from '@/components/layout/RightInspector';
-import { BottomTimelineShell } from '@/components/layout/BottomTimelineShell';
+import { TimelinePanel } from '@/features/animation/TimelinePanel';
 import { ViewportCanvas } from '@/features/viewport/ViewportCanvas';
 import { orbitClient } from '@/services/orbitApi';
 import { useAppStore } from '@/stores/useAppStore';
@@ -42,7 +42,7 @@ export const App: React.FC = () => {
           <ViewportCanvas />
           <RightInspector />
         </div>
-        <BottomTimelineShell />
+        <TimelinePanel />
       </div>
     </ErrorBoundary>
   );

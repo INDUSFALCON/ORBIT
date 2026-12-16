@@ -6,6 +6,7 @@ import { BackgroundRig } from './BackgroundRig';
 import { CameraRig } from './CameraRig';
 import { StagingLights } from './StagingLights';
 import { DeviceRig } from './DeviceRig';
+import { TimelineSceneSync } from './TimelineSceneSync';
 
 export const OrbitScene: React.FC = () => {
   return (
@@ -30,6 +31,7 @@ export const OrbitScene: React.FC = () => {
       <StagingLights />
       <DeviceRig />
       <CameraRig />
+      <TimelineSceneSync />
     </Canvas>
   );
 };

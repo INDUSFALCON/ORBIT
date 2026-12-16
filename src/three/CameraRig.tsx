@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { CAMERA_PRESETS } from '@/types/scene';
 import { useViewportStore } from '@/stores/useViewportStore';
+import { cameraBridge } from './cameraBridge';
 
 export const CameraRig: React.FC = () => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
@@ -15,6 +16,13 @@ export const CameraRig: React.FC = () => {
   const isTransitioningRef = useRef(false);
   const targetPosRef = useRef(new THREE.Vector3(...CAMERA_PRESETS.hero.position));
   const targetLookRef = useRef(new THREE.Vector3(...CAMERA_PRESETS.hero.target));
+
+  useEffect(() => {
+    cameraBridge.register(
+      camera as THREE.PerspectiveCamera,
+      controlsRef.current,
+    );
+  }, [camera]);
 
   useEffect(() => {
     if (cameraTransitionId === 0) return;
@@ -44,7 +52,10 @@ export const CameraRig: React.FC = () => {
 
   return (
     <OrbitControls
-      ref={controlsRef}
+      ref={(instance) => {
+        controlsRef.current = instance;
+        cameraBridge.register(camera as THREE.PerspectiveCamera, instance);
+      }}
       makeDefault
       enableDamping
       dampingFactor={0.08}

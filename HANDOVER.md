@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 7 Complete → Starting Milestone 8 (Animation Timeline)
+**Current Milestone:** Milestone 8 Complete → Starting Milestone 9 (High-Resolution Image Export)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 7 is complete and verified. ORBIT renders all 9 background types (Solid, Linear, Radial, Mesh, Aurora, Spotlight, Horizon, Custom Image, and HDRI/EXR) inside the WebGL scene with live palette, transform, and darken controls.
+Milestone 8 is complete and verified. ORBIT includes a multi-track keyframe timeline supporting device, camera, lighting, background, and screen video synchronization with 6 easing curves, motion presets, and automated Vitest unit tests.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`
