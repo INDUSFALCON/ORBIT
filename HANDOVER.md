@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-16  
-**Current Milestone:** Milestone 3 Complete → Starting Milestone 4 (Screenshot Importer)
+**Current Milestone:** Milestone 4 Complete → Starting Milestone 5 (Video Importer)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 3 is complete and verified. ORBIT provides a secure `orbit-media://` protocol, native file dialog IPC, a Blender preparation script (`scripts/blender_prepare_device.py`), a normalized GLB/GLTF loader with screen-mesh selection, and a UV-calibrated device chassis ready for screen textures. Note: neither Sketchfab CC BY 4.0 GLB has been downloaded yet (Sketchfab requires user login); users can drop a prepared `iphone-17-pro.glb` into `public/models/` or load any `.glb`/`.gltf` directly via the Device panel.
+Milestone 4 is complete and verified. Users can import PNG/JPG/JPEG/WebP screenshots onto the 3D screen surface (or load the built-in Sample UI), switch Cover/Contain/Stretch fitting, zoom, pan, and set transparent underlay colors while keeping the screen locked to the device across 3D transforms.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`

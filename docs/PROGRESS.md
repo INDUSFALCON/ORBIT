@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 3 — iPhone 17 Pro Model Pipeline (Complete) → Starting Milestone 4 (Screenshot Importer)  
-**Status:** Milestone 3 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
+**Current Milestone:** Milestone 4 — Screenshot Importer (Complete) → Starting Milestone 5 (Video Importer)  
+**Status:** Milestone 4 verified (`tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
 **Last Updated:** 2026-12-16
 
 ---
@@ -34,7 +34,13 @@
   - [x] Implemented `DeviceRig`, `GLBDeviceModel` (auto-normalize + mesh screen selector + disposal), and `CalibrationDeviceMesh` (titanium frame, side buttons, triple rear lenses, front glass, UV-clean `[0..1]` rounded screen)
   - [x] Built `DevicePanel` in Left Sidebar for loading custom `.glb`/`.gltf` models and selecting display surface mesh
   - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
-- [ ] **Milestone 4 — Screenshot Importer** (In Progress)
+- [x] **Milestone 4 — Screenshot Importer**
+  - [x] Created `src/types/media.ts` and `src/stores/useMediaStore.ts`
+  - [x] Implemented custom GLSL `ScreenShaderMaterial` (`src/three/screenTextureUtils.ts`) supporting `Cover`, `Contain`, `Stretch`, zoom/crop, X/Y offset, transparent PNG alpha compositing, and no edge-smearing
+  - [x] Implemented `useScreenTexture` hook with sRGB + max anisotropy + automatic GPU texture disposal
+  - [x] Built `MediaPanel` (`src/features/media/MediaPanel.tsx`) with PNG/JPG/JPEG/WebP import, Sample UI generator, Fit Mode, Zoom, Offset X/Y, and Alpha Underlay color
+  - [x] Verified `npm run build` and Electron smoke test (`hasCanvas: true`)
+- [ ] **Milestone 5 — Video Importer** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**

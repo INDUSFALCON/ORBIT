@@ -1,8 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { SCREEN_ASPECT_RATIO } from '@/types/media';
 import { useDeviceStore } from '@/stores/useDeviceStore';
+import { useMediaStore } from '@/stores/useMediaStore';
 import { disposeObject3D } from './screenGeometry';
+import {
+  computeMediaUvScale,
+  createScreenShaderMaterial,
+} from './screenTextureUtils';
 
 interface GLBDeviceModelProps {
   modelUrl: string;
@@ -25,6 +32,32 @@ export const GLBDeviceModel: React.FC<GLBDeviceModelProps> = ({
     () => new Map<THREE.Mesh, THREE.Material | THREE.Material[]>(),
     [loadedScene],
   );
+
+  const screenMaterial = useMemo(() => createScreenShaderMaterial(), []);
+
+  useEffect(() => {
+    return () => {
+      screenMaterial.dispose();
+    };
+  }, [screenMaterial]);
+
+  useFrame(() => {
+    const media = useMediaStore.getState();
+    const mediaAspect =
+      media.naturalHeight > 0 ? media.naturalWidth / media.naturalHeight : SCREEN_ASPECT_RATIO;
+    const [sx, sy] = computeMediaUvScale(
+      SCREEN_ASPECT_RATIO,
+      mediaAspect,
+      media.fitMode,
+      media.scale,
+    );
+
+    screenMaterial.uniforms.uMap.value = screenTexture;
+    screenMaterial.uniforms.uHasMap.value = screenTexture ? 1.0 : 0.0;
+    screenMaterial.uniforms.uScale.value.set(sx, sy);
+    screenMaterial.uniforms.uOffset.value.set(media.offsetX, media.offsetY);
+    screenMaterial.uniforms.uBgColor.value.set(media.backgroundColor);
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -99,11 +132,9 @@ export const GLBDeviceModel: React.FC<GLBDeviceModelProps> = ({
     };
   }, [modelUrl, setModelError, setModelLoadedMetadata]);
 
-  // Bind screen texture onto whichever mesh the user selected as the display surface
+  // Bind screen shader material onto whichever mesh the user selected as the display surface
   useEffect(() => {
     if (!loadedScene) return;
-
-    const createdScreenMaterials: THREE.Material[] = [];
 
     loadedScene.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh)) return;
@@ -112,24 +143,13 @@ export const GLBDeviceModel: React.FC<GLBDeviceModelProps> = ({
       }
 
       if (selectedScreenMesh && obj.name === selectedScreenMesh && screenTexture) {
-        const screenMat = new THREE.MeshBasicMaterial({
-          map: screenTexture,
-          toneMapped: false,
-        });
-        createdScreenMaterials.push(screenMat);
-        obj.material = screenMat;
+        obj.material = screenMaterial;
       } else {
         const original = originalMaterials.get(obj);
         if (original) obj.material = original;
       }
     });
-
-    return () => {
-      for (const mat of createdScreenMaterials) {
-        mat.dispose();
-      }
-    };
-  }, [loadedScene, originalMaterials, selectedScreenMesh, screenTexture]);
+  }, [loadedScene, originalMaterials, screenMaterial, selectedScreenMesh, screenTexture]);
 
   if (!loadedScene) return null;
 

@@ -7,6 +7,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { DevicePanel } from '@/features/device/DevicePanel';
+import { MediaPanel } from '@/features/media/MediaPanel';
 import { useAppStore, type SidebarTab } from '@/stores/useAppStore';
 
 interface NavItem {
@@ -96,9 +97,9 @@ export const LeftSidebar: React.FC = () => {
           <h2 className="text-xs font-semibold uppercase tracking-wider text-orbit-text">
             {currentItem.label}
           </h2>
-          {activeTab === 'device' ? (
+          {activeTab === 'device' || activeTab === 'media' ? (
             <span className="rounded bg-orbit-accent-soft px-1.5 py-0.5 text-[10px] font-medium text-orbit-accent">
-              Active · M3
+              Active · {activeTab === 'device' ? 'M3' : 'M4'}
             </span>
           ) : (
             <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted">
@@ -110,6 +111,10 @@ export const LeftSidebar: React.FC = () => {
         {activeTab === 'device' ? (
           <div className="mt-3">
             <DevicePanel />
+          </div>
+        ) : activeTab === 'media' ? (
+          <div className="mt-3">
+            <MediaPanel />
           </div>
         ) : (
           <div className="mt-3 rounded-md border border-orbit-border-subtle bg-orbit-surface/70 p-3">

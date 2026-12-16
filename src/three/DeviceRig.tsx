@@ -3,21 +3,39 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { orbitClient } from '@/services/orbitApi';
 import { useDeviceStore } from '@/stores/useDeviceStore';
+import { useMediaStore } from '@/stores/useMediaStore';
 import { useViewportStore } from '@/stores/useViewportStore';
 import { CalibrationDeviceMesh } from './CalibrationDeviceMesh';
 import { GLBDeviceModel } from './GLBDeviceModel';
+import { createSampleScreenDataUrl } from './screenTextureUtils';
+import { useScreenTexture } from './useScreenTexture';
 
 const DEG_TO_RAD = Math.PI / 180;
 
-interface DeviceRigProps {
-  screenTexture?: THREE.Texture | null;
-}
-
-export const DeviceRig: React.FC<DeviceRigProps> = ({ screenTexture = null }) => {
+export const DeviceRig: React.FC = () => {
   const groupRef = useRef<THREE.Group>(null);
   const sourceMode = useDeviceStore((s) => s.sourceMode);
   const modelUrl = useDeviceStore((s) => s.modelUrl);
   const setBundledModel = useDeviceStore((s) => s.setBundledModel);
+
+  const { texture: screenTexture } = useScreenTexture();
+
+  // Populate crisp sample UI on first launch if no media is loaded yet
+  useEffect(() => {
+    const mediaState = useMediaStore.getState();
+    if (mediaState.kind === 'none') {
+      const sampleUrl = createSampleScreenDataUrl();
+      if (sampleUrl) {
+        mediaState.setImageMedia({
+          url: sampleUrl,
+          filePath: null,
+          fileName: 'ORBIT Sample UI.png',
+          naturalWidth: 900,
+          naturalHeight: 1950,
+        });
+      }
+    }
+  }, []);
 
   // Check once on startup whether a verified bundled iPhone 17 Pro GLB has been placed in public/models/
   useEffect(() => {

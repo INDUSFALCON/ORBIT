@@ -1,7 +1,14 @@
 import React, { useEffect, useMemo } from 'react';
 import { RoundedBox } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { SCREEN_ASPECT_RATIO } from '@/types/media';
+import { useMediaStore } from '@/stores/useMediaStore';
 import { createRoundedScreenGeometry } from './screenGeometry';
+import {
+  computeMediaUvScale,
+  createScreenShaderMaterial,
+} from './screenTextureUtils';
 
 interface CalibrationDeviceMeshProps {
   screenTexture: THREE.Texture | null;
@@ -22,11 +29,38 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
     [],
   );
 
+  const screenMaterial = useMemo(() => createScreenShaderMaterial(), []);
+
   useEffect(() => {
     return () => {
       screenGeometry.dispose();
     };
   }, [screenGeometry]);
+
+  useEffect(() => {
+    return () => {
+      screenMaterial.dispose();
+    };
+  }, [screenMaterial]);
+
+  useFrame(() => {
+    const media = useMediaStore.getState();
+    const mediaAspect =
+      media.naturalHeight > 0 ? media.naturalWidth / media.naturalHeight : SCREEN_ASPECT_RATIO;
+    const [sx, sy] = computeMediaUvScale(
+      SCREEN_ASPECT_RATIO,
+      mediaAspect,
+      media.fitMode,
+      media.scale,
+    );
+
+    screenMaterial.uniforms.uMap.value = screenTexture;
+    screenMaterial.uniforms.uHasMap.value = screenTexture ? 1.0 : 0.0;
+    screenMaterial.uniforms.uScale.value.set(sx, sy);
+    screenMaterial.uniforms.uOffset.value.set(media.offsetX, media.offsetY);
+    screenMaterial.uniforms.uBgColor.value.set(media.backgroundColor);
+    screenMaterial.uniforms.uBrightness.value = screenBrightness;
+  });
 
   return (
     <group name="orbit-calibration-chassis">
@@ -104,29 +138,13 @@ export const CalibrationDeviceMesh: React.FC<CalibrationDeviceMeshProps> = ({
         <meshStandardMaterial color="#050507" metalness={0.1} roughness={0.25} />
       </RoundedBox>
 
-      {/* Active Screen Surface (clean [0..1] UVs) */}
+      {/* Active Screen Surface (clean [0..1] UVs + custom fit/crop/alpha shader) */}
       <mesh
         name="ORBIT_Screen"
         geometry={screenGeometry}
+        material={screenMaterial}
         position={[0, 0, 0.0426]}
-      >
-        {screenTexture ? (
-          <meshBasicMaterial
-            map={screenTexture}
-            toneMapped={false}
-            color={
-              new THREE.Color(screenBrightness, screenBrightness, screenBrightness)
-            }
-          />
-        ) : (
-          <meshStandardMaterial
-            color="#10101a"
-            emissive="#19162b"
-            emissiveIntensity={0.4}
-            roughness={0.2}
-          />
-        )}
-      </mesh>
+      />
 
       {/* Dynamic Island Pill */}
       <RoundedBox

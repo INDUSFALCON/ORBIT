@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 4 — Screenshot Importer)
+- Implemented `useMediaStore`, `useScreenTexture`, and custom GLSL `ScreenShaderMaterial` (`src/three/screenTextureUtils.ts`) with `Cover`, `Contain`, `Stretch`, zoom/crop, X/Y offset, and transparent PNG alpha compositing.
+- Added `MediaPanel` (`src/features/media/MediaPanel.tsx`) supporting PNG, JPG, JPEG, WebP import and built-in Sample UI showcase generation.
+
 ### Added (Milestone 3 — Device Model Pipeline)
 - Verified CC BY 4.0 licensing metadata for Ranguel and PikkmeStudios iPhone 17 Pro candidates in `docs/ASSET_LICENSES.md`.
 - Implemented scoped `orbit-media://` protocol with HTTP `Range` support and validated native file dialogs (`electron/ipc/mediaHandlers.ts`, `electron/services/mediaRegistry.ts`).
