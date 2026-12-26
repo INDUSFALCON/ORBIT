@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 10 — Video Export (Complete) → Starting Milestone 11 (Project Management)  
-**Status:** Milestone 10 verified (`vitest` 6/6, `tsc`, Vite + Electron build, FFmpeg 6.1.1 + WebGL smoke test passed)  
+**Current Milestone:** Milestone 11 — Project Management (Complete) → Starting Milestone 12 (Optimization and Distribution)  
+**Status:** Milestone 11 verified (`vitest` 7/7, `tsc`, Vite + Electron build, FFmpeg + WebGL smoke test passed)  
 **Last Updated:** 2026-12-26
 
 ---
@@ -72,7 +72,13 @@
   - [x] Implemented deterministic frame-stepping video pipeline (`src/features/export/videoExporter.ts`) syncing timeline keyframes and `videoController.seekAndWait` before capturing RGBA frames to FFmpeg stdin
   - [x] Enabled Video (MP4) export tab in `ExportModal` (1080p/2K/4K, 16:9/9:16/1:1/4:5, 24/30/60 FPS, progress bar, ETA, Cancel)
   - [x] Verified `npm test` (6/6), `npm run build`, and Electron smoke test (`ffmpeg.available: true`)
-- [ ] **Milestone 11 — Project Management** (In Progress)
+- [x] **Milestone 11 — Project Management**
+  - [x] Installed `jszip` and implemented `projectService.ts` + `projectHandlers.ts` for portable `.mockup` ZIP archives (`manifest.json` + bundled screen/background/HDRI/device assets)
+  - [x] Implemented `projectSerializer.ts`, `useProjectStore`, Recent Projects persistence, and 20s Autosave + Crash Recovery banner
+  - [x] Implemented snapshot-based Undo/Redo (`useHistoryStore`) and keyboard shortcuts (`Ctrl+Z`, `Ctrl+Y`, `Ctrl+S`)
+  - [x] Built `ProjectsPanel` in Left Sidebar and wired TopToolbar Undo/Redo/Save/dirty state
+  - [x] Added round-trip serializer unit test (`src/services/projectSerializer.test.ts`, 7/7 total passing)
+- [ ] **Milestone 12 — Optimization and Distribution** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**

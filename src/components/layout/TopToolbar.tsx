@@ -1,17 +1,20 @@
 import React from 'react';
 import {
+  Copy,
   Download,
   Eye,
   Minus,
   Orbit,
   Redo2,
+  Save,
   Square,
-  Copy,
   Undo2,
   X,
 } from 'lucide-react';
 import { orbitClient } from '@/services/orbitApi';
 import { useAppStore } from '@/stores/useAppStore';
+import { useHistoryStore } from '@/stores/useHistoryStore';
+import { useProjectStore } from '@/stores/useProjectStore';
 import { useViewportStore } from '@/stores/useViewportStore';
 
 export const TopToolbar: React.FC = () => {
@@ -22,6 +25,14 @@ export const TopToolbar: React.FC = () => {
   const resetCamera = useViewportStore((s) => s.resetCamera);
   const toggleGrid = useViewportStore((s) => s.toggleGrid);
   const showGrid = useViewportStore((s) => s.showGrid);
+
+  const canUndo = useHistoryStore((s) => s.past.length > 0);
+  const canRedo = useHistoryStore((s) => s.future.length > 0);
+  const undo = useHistoryStore((s) => s.undo);
+  const redo = useHistoryStore((s) => s.redo);
+
+  const isDirty = useProjectStore((s) => s.isDirty);
+  const saveProject = useProjectStore((s) => s.saveProject);
 
   const handleToggleMaximize = async () => {
     const maximized = await orbitClient.toggleMaximizeWindow();
@@ -47,32 +58,47 @@ export const TopToolbar: React.FC = () => {
           <span className="text-xs font-medium text-orbit-muted">
             {projectName}
           </span>
-          <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-dim">
-            M10 Video Export
-          </span>
+          {isDirty && (
+            <span
+              title="Unsaved changes"
+              className="h-1.5 w-1.5 rounded-full bg-orbit-accent"
+            />
+          )}
         </div>
       </div>
 
-      {/* Center: History & View Actions */}
+      {/* Center: History, Save & View Actions */}
       <div className="app-no-drag flex items-center gap-1">
         <button
           type="button"
-          disabled
-          title="Undo — Planned (Scene history)"
-          className="flex h-7 w-7 cursor-not-allowed items-center justify-center rounded text-orbit-dim/60"
+          onClick={undo}
+          disabled={!canUndo}
+          title="Undo (Ctrl+Z)"
+          className="flex h-7 w-7 items-center justify-center rounded text-orbit-muted transition-colors hover:bg-orbit-elevated hover:text-orbit-text disabled:cursor-not-allowed disabled:text-orbit-dim/50 disabled:hover:bg-transparent"
         >
           <Undo2 className="h-3.5 w-3.5" />
         </button>
         <button
           type="button"
-          disabled
-          title="Redo — Planned (Scene history)"
-          className="flex h-7 w-7 cursor-not-allowed items-center justify-center rounded text-orbit-dim/60"
+          onClick={redo}
+          disabled={!canRedo}
+          title="Redo (Ctrl+Y)"
+          className="flex h-7 w-7 items-center justify-center rounded text-orbit-muted transition-colors hover:bg-orbit-elevated hover:text-orbit-text disabled:cursor-not-allowed disabled:text-orbit-dim/50 disabled:hover:bg-transparent"
         >
           <Redo2 className="h-3.5 w-3.5" />
         </button>
 
         <span className="mx-1.5 h-3.5 w-px bg-orbit-border" />
+
+        <button
+          type="button"
+          onClick={() => void saveProject()}
+          title="Save Project (Ctrl+S)"
+          className="flex h-7 items-center gap-1.5 rounded px-2 text-xs text-orbit-muted transition-colors hover:bg-orbit-elevated hover:text-orbit-text"
+        >
+          <Save className="h-3.5 w-3.5" />
+          <span>Save</span>
+        </button>
 
         <button
           type="button"
@@ -103,7 +129,7 @@ export const TopToolbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setExportModalOpen(true)}
-          title="Export High-Resolution Image"
+          title="Export High-Resolution Image or MP4 Video"
           className="flex h-7 items-center gap-1.5 rounded-md bg-orbit-accent px-3 text-xs font-medium text-white transition-colors hover:bg-orbit-accent-hover"
         >
           <Download className="h-3.5 w-3.5" />

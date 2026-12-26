@@ -3,6 +3,7 @@ import path from 'node:path';
 import { IPC_CHANNELS, registerAppHandlers } from './ipc/appHandlers';
 import { registerExportHandlers } from './ipc/exportHandlers';
 import { registerMediaHandlers, registerMediaProtocol } from './ipc/mediaHandlers';
+import { registerProjectHandlers } from './ipc/projectHandlers';
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -112,6 +113,7 @@ app.whenReady().then(() => {
   registerAppHandlers(() => mainWindow, isDev);
   registerMediaHandlers(() => mainWindow, isDev);
   registerExportHandlers(() => mainWindow, isDev);
+  registerProjectHandlers(() => mainWindow, isDev);
   createMainWindow();
 
   app.on('activate', () => {

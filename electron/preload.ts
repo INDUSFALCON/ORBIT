@@ -10,6 +10,13 @@ import type {
   VideoExportResult,
   WindowStatePayload,
 } from '../src/types/ipc';
+import type {
+  AutosavePayload,
+  LoadedProjectPayload,
+  OrbitProjectManifest,
+  ProjectAssetInputs,
+  RecentProjectEntry,
+} from '../src/types/project';
 
 const CHANNELS = {
   APP_GET_INFO: 'orbit:app:get-info',
@@ -27,6 +34,14 @@ const CHANNELS = {
   EXPORT_WRITE_VIDEO_FRAME: 'orbit:export:write-video-frame',
   EXPORT_FINISH_VIDEO: 'orbit:export:finish-video',
   EXPORT_CANCEL_VIDEO: 'orbit:export:cancel-video',
+  PROJECT_SAVE: 'orbit:project:save',
+  PROJECT_SAVE_AS: 'orbit:project:save-as',
+  PROJECT_OPEN_DIALOG: 'orbit:project:open-dialog',
+  PROJECT_OPEN_PATH: 'orbit:project:open-path',
+  PROJECT_GET_RECENT: 'orbit:project:get-recent',
+  PROJECT_WRITE_AUTOSAVE: 'orbit:project:write-autosave',
+  PROJECT_READ_AUTOSAVE: 'orbit:project:read-autosave',
+  PROJECT_CLEAR_AUTOSAVE: 'orbit:project:clear-autosave',
 } as const;
 
 const orbitAPI: OrbitAPI = Object.freeze({
@@ -70,6 +85,28 @@ const orbitAPI: OrbitAPI = Object.freeze({
       ipcRenderer.invoke(CHANNELS.EXPORT_FINISH_VIDEO),
     cancelVideo: (): Promise<void> =>
       ipcRenderer.invoke(CHANNELS.EXPORT_CANCEL_VIDEO),
+  }),
+  project: Object.freeze({
+    save: (payload: {
+      targetPath: string | null;
+      manifest: OrbitProjectManifest;
+      assets: ProjectAssetInputs;
+    }): Promise<string | null> => ipcRenderer.invoke(CHANNELS.PROJECT_SAVE, payload),
+    saveAs: (payload: {
+      manifest: OrbitProjectManifest;
+      assets: ProjectAssetInputs;
+    }): Promise<string | null> => ipcRenderer.invoke(CHANNELS.PROJECT_SAVE_AS, payload),
+    openDialog: (): Promise<LoadedProjectPayload | null> =>
+      ipcRenderer.invoke(CHANNELS.PROJECT_OPEN_DIALOG),
+    openPath: (filePath: string): Promise<LoadedProjectPayload> =>
+      ipcRenderer.invoke(CHANNELS.PROJECT_OPEN_PATH, filePath),
+    getRecent: (): Promise<RecentProjectEntry[]> =>
+      ipcRenderer.invoke(CHANNELS.PROJECT_GET_RECENT),
+    writeAutosave: (payload: AutosavePayload): Promise<void> =>
+      ipcRenderer.invoke(CHANNELS.PROJECT_WRITE_AUTOSAVE, payload),
+    readAutosave: () => ipcRenderer.invoke(CHANNELS.PROJECT_READ_AUTOSAVE),
+    clearAutosave: (): Promise<void> =>
+      ipcRenderer.invoke(CHANNELS.PROJECT_CLEAR_AUTOSAVE),
   }),
 });
 

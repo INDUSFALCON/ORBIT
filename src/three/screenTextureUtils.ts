@@ -90,6 +90,7 @@ export function createScreenShaderMaterial(): THREE.ShaderMaterial {
 }
 
 export function createSampleScreenDataUrl(): string {
+  if (typeof document === 'undefined') return '';
   const canvas = document.createElement('canvas');
   canvas.width = 900;
   canvas.height = 1950;

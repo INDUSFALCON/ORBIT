@@ -1,3 +1,11 @@
+import type {
+  AutosavePayload,
+  LoadedProjectPayload,
+  OrbitProjectManifest,
+  ProjectAssetInputs,
+  RecentProjectEntry,
+} from './project';
+
 export interface AppInfo {
   name: string;
   version: string;
@@ -68,6 +76,26 @@ export interface OrbitAPI {
     writeVideoFrame: (rgbaBytes: Uint8Array) => Promise<void>;
     finishVideo: () => Promise<VideoExportResult>;
     cancelVideo: () => Promise<void>;
+  };
+  project: {
+    save: (payload: {
+      targetPath: string | null;
+      manifest: OrbitProjectManifest;
+      assets: ProjectAssetInputs;
+    }) => Promise<string | null>;
+    saveAs: (payload: {
+      manifest: OrbitProjectManifest;
+      assets: ProjectAssetInputs;
+    }) => Promise<string | null>;
+    openDialog: () => Promise<LoadedProjectPayload | null>;
+    openPath: (filePath: string) => Promise<LoadedProjectPayload>;
+    getRecent: () => Promise<RecentProjectEntry[]>;
+    writeAutosave: (payload: AutosavePayload) => Promise<void>;
+    readAutosave: () => Promise<{
+      payload: AutosavePayload;
+      resolvedMediaUrl: string | null;
+    } | null>;
+    clearAutosave: () => Promise<void>;
   };
 }
 

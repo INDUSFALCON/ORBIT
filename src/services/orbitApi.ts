@@ -8,6 +8,13 @@ import type {
   StartVideoExportPayload,
   VideoExportResult,
 } from '@/types/ipc';
+import type {
+  AutosavePayload,
+  LoadedProjectPayload,
+  OrbitProjectManifest,
+  ProjectAssetInputs,
+  RecentProjectEntry,
+} from '@/types/project';
 
 function getBridge(): OrbitAPI | null {
   return typeof window !== 'undefined' && window.orbitAPI ? window.orbitAPI : null;
@@ -105,5 +112,59 @@ export const orbitClient = {
 
   async cancelVideoExport(): Promise<void> {
     await getBridge()?.export.cancelVideo();
+  },
+
+  async saveProject(payload: {
+    targetPath: string | null;
+    manifest: OrbitProjectManifest;
+    assets: ProjectAssetInputs;
+  }): Promise<string | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.project.save(payload);
+  },
+
+  async saveProjectAs(payload: {
+    manifest: OrbitProjectManifest;
+    assets: ProjectAssetInputs;
+  }): Promise<string | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.project.saveAs(payload);
+  },
+
+  async openProjectDialog(): Promise<LoadedProjectPayload | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.project.openDialog();
+  },
+
+  async openProjectPath(filePath: string): Promise<LoadedProjectPayload | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.project.openPath(filePath);
+  },
+
+  async getRecentProjects(): Promise<RecentProjectEntry[]> {
+    const api = getBridge();
+    if (!api) return [];
+    return api.project.getRecent();
+  },
+
+  async writeAutosave(payload: AutosavePayload): Promise<void> {
+    await getBridge()?.project.writeAutosave(payload);
+  },
+
+  async readAutosave(): Promise<{
+    payload: AutosavePayload;
+    resolvedMediaUrl: string | null;
+  } | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.project.readAutosave();
+  },
+
+  async clearAutosave(): Promise<void> {
+    await getBridge()?.project.clearAutosave();
   },
 };

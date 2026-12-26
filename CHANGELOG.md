@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 11 — Project Management)
+- Implemented portable `.mockup` ZIP archive format (`electron/services/projectService.ts`, `electron/ipc/projectHandlers.ts`) bundling `manifest.json` and imported media/HDRI/model assets.
+- Added `useProjectStore`, `projectSerializer.ts`, Recent Projects history, and 20-second Autosave with startup recovery prompt (`ProjectsPanel`).
+- Added Undo/Redo history (`useHistoryStore`) with `Ctrl+Z`, `Ctrl+Y`, and `Ctrl+S` shortcuts in `TopToolbar` and `App`.
+
 ### Added (Milestone 10 — Video Export)
 - Integrated `ffmpeg-static` (FFmpeg 6.1.1) and `FfmpegExportService` (`electron/services/ffmpegService.ts`) with validated `stdin` rawvideo -> H.264 MP4 encoding and cancellation cleanup.
 - Built deterministic frame-stepping video export (`src/features/export/videoExporter.ts`) synchronizing timeline tracks and screen video frames across 24/30/60 FPS up to 4K.

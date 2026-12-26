@@ -31,12 +31,16 @@ export type AnimTrackId =
   | 'screen.offsetX'
   | 'screen.offsetY';
 
+export type FpsOption = 24 | 30 | 60;
+
 export interface Keyframe {
   id: string;
   time: number;
   value: number;
   easing: EasingType;
 }
+
+export type TrackMap = Partial<Record<AnimTrackId, Keyframe[]>>;
 
 export interface TrackDefinition {
   id: AnimTrackId;

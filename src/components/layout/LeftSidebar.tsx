@@ -10,6 +10,7 @@ import { DevicePanel } from '@/features/device/DevicePanel';
 import { MediaPanel } from '@/features/media/MediaPanel';
 import { ScenePanel } from '@/features/background/ScenePanel';
 import { AnimationPanel } from '@/features/animation/AnimationPanel';
+import { ProjectsPanel } from '@/features/projects/ProjectsPanel';
 import { useAppStore, type SidebarTab } from '@/stores/useAppStore';
 
 interface NavItem {
@@ -99,22 +100,18 @@ export const LeftSidebar: React.FC = () => {
           <h2 className="text-xs font-semibold uppercase tracking-wider text-orbit-text">
             {currentItem.label}
           </h2>
-          {activeTab !== 'projects' ? (
-            <span className="rounded bg-orbit-accent-soft px-1.5 py-0.5 text-[10px] font-medium text-orbit-accent">
-              Active ·{' '}
-              {activeTab === 'device'
-                ? 'M3'
-                : activeTab === 'media'
-                  ? 'M5'
-                  : activeTab === 'scene'
-                    ? 'M7'
-                    : 'M8'}
-            </span>
-          ) : (
-            <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-muted">
-              Planned · {currentItem.milestone}
-            </span>
-          )}
+          <span className="rounded bg-orbit-accent-soft px-1.5 py-0.5 text-[10px] font-medium text-orbit-accent">
+            Active ·{' '}
+            {activeTab === 'device'
+              ? 'M3'
+              : activeTab === 'media'
+                ? 'M5'
+                : activeTab === 'scene'
+                  ? 'M7'
+                  : activeTab === 'animation'
+                    ? 'M8'
+                    : 'M11'}
+          </span>
         </div>
 
         {activeTab === 'device' ? (
@@ -134,13 +131,8 @@ export const LeftSidebar: React.FC = () => {
             <AnimationPanel />
           </div>
         ) : (
-          <div className="mt-3 rounded-md border border-orbit-border-subtle bg-orbit-surface/70 p-3">
-            <p className="text-xs leading-relaxed text-orbit-muted">
-              {currentItem.summary}
-            </p>
-            <p className="mt-2.5 text-[11px] text-orbit-dim">
-              Controls will activate here when {currentItem.milestone} is implemented.
-            </p>
+          <div className="mt-3">
+            <ProjectsPanel />
           </div>
         )}
       </div>

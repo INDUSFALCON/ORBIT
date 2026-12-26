@@ -4,13 +4,17 @@ import { useLightingStore } from '@/stores/useLightingStore';
 import { useMediaStore } from '@/stores/useMediaStore';
 import { useViewportStore } from '@/stores/useViewportStore';
 import { cameraBridge } from '@/three/cameraBridge';
-import type { AnimTrackId, EasingType, Keyframe } from '@/types/animation';
+import type {
+  AnimTrackId,
+  EasingType,
+  FpsOption,
+  Keyframe,
+  TrackMap,
+} from '@/types/animation';
 import type { Vec3 } from '@/types/scene';
 import { evaluateTrackValue } from '@/utils/keyframeEvaluator';
 
-export type FpsOption = 24 | 30 | 60;
-
-export type TrackMap = Partial<Record<AnimTrackId, Keyframe[]>>;
+export type { FpsOption, TrackMap };
 
 interface SelectedKeyframeRef {
   trackId: AnimTrackId;
