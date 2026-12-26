@@ -1,18 +1,41 @@
 import React from 'react';
-import { CheckCircle2, FolderOpen, RotateCcw, Smartphone } from 'lucide-react';
+import {
+  CheckCircle2,
+  Crosshair,
+  FolderOpen,
+  RotateCcw,
+  Smartphone,
+} from 'lucide-react';
 import { orbitClient } from '@/services/orbitApi';
-import { useDeviceStore } from '@/stores/useDeviceStore';
+import { useDeviceStore, type ScreenUvMode } from '@/stores/useDeviceStore';
+
+const UV_MODES: { id: ScreenUvMode; label: string }[] = [
+  { id: 'auto', label: 'Auto' },
+  { id: 'planar', label: 'Planar' },
+  { id: 'original', label: 'Raw UV' },
+];
 
 export const DevicePanel: React.FC = () => {
   const sourceMode = useDeviceStore((s) => s.sourceMode);
   const modelName = useDeviceStore((s) => s.modelName);
-  const meshNames = useDeviceStore((s) => s.meshNames);
+  const meshEntries = useDeviceStore((s) => s.meshEntries);
   const selectedScreenMesh = useDeviceStore((s) => s.selectedScreenMesh);
+  const isPickingScreenMesh = useDeviceStore((s) => s.isPickingScreenMesh);
+  const screenUvMode = useDeviceStore((s) => s.screenUvMode);
+  const screenFlipX = useDeviceStore((s) => s.screenFlipX);
+  const screenFlipY = useDeviceStore((s) => s.screenFlipY);
+  const screenRotate90 = useDeviceStore((s) => s.screenRotate90);
   const isLoadingModel = useDeviceStore((s) => s.isLoadingModel);
   const modelError = useDeviceStore((s) => s.modelError);
+
   const setCustomModel = useDeviceStore((s) => s.setCustomModel);
   const resetToCalibration = useDeviceStore((s) => s.resetToCalibration);
   const setSelectedScreenMesh = useDeviceStore((s) => s.setSelectedScreenMesh);
+  const setPickingScreenMesh = useDeviceStore((s) => s.setPickingScreenMesh);
+  const setScreenUvMode = useDeviceStore((s) => s.setScreenUvMode);
+  const setScreenFlipX = useDeviceStore((s) => s.setScreenFlipX);
+  const setScreenFlipY = useDeviceStore((s) => s.setScreenFlipY);
+  const setScreenRotate90 = useDeviceStore((s) => s.setScreenRotate90);
 
   const handleImportGlb = async () => {
     const selected = await orbitClient.openMediaDialog('model');
@@ -70,31 +93,109 @@ export const DevicePanel: React.FC = () => {
         )}
       </div>
 
-      {/* Screen Mesh Mapping (shown when custom/bundled GLB is loaded) */}
-      {meshNames.length > 0 && (
-        <div className="rounded-md border border-orbit-border-subtle bg-orbit-surface/70 p-3">
-          <label
-            htmlFor="orbit-screen-mesh-select"
-            className="block text-[11px] font-medium text-orbit-text"
-          >
-            Display Surface Mesh
-          </label>
-          <p className="mt-0.5 text-[10px] text-orbit-dim">
-            Select which mesh receives screenshots and screen videos.
-          </p>
+      {/* Screen Mesh Mapping & UV Controls (shown when custom/bundled GLB is loaded) */}
+      {meshEntries.length > 0 && (
+        <div className="flex flex-col gap-2.5 rounded-md border border-orbit-border-subtle bg-orbit-surface/70 p-3">
+          <div className="flex items-center justify-between">
+            <label
+              htmlFor="orbit-screen-mesh-select"
+              className="text-[11px] font-medium text-orbit-text"
+            >
+              Display Surface Mesh
+            </label>
+            <button
+              type="button"
+              onClick={() => setPickingScreenMesh(!isPickingScreenMesh)}
+              className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
+                isPickingScreenMesh
+                  ? 'bg-orbit-accent text-white'
+                  : 'bg-orbit-elevated text-orbit-muted hover:text-orbit-text'
+              }`}
+              title="Click the phone screen directly in the 3D viewport"
+            >
+              <Crosshair className="h-2.5 w-2.5" />
+              <span>{isPickingScreenMesh ? 'Click Screen...' : 'Pick in 3D'}</span>
+            </button>
+          </div>
+
           <select
             id="orbit-screen-mesh-select"
             value={selectedScreenMesh ?? ''}
             onChange={(e) => setSelectedScreenMesh(e.target.value || null)}
-            className="mt-2 w-full rounded border border-orbit-border bg-orbit-panel px-2 py-1.5 text-xs text-orbit-text outline-none focus:border-orbit-accent"
+            className="w-full rounded border border-orbit-border bg-orbit-panel px-2 py-1.5 text-xs text-orbit-text outline-none focus:border-orbit-accent"
           >
-            <option value="">(Auto / None)</option>
-            {meshNames.map((name) => (
-              <option key={name} value={name}>
-                {name}
+            <option value="">(None Selected)</option>
+            {meshEntries.map((entry) => (
+              <option key={entry.id} value={entry.id}>
+                {entry.label} · [{entry.materialName}]
               </option>
             ))}
           </select>
+
+          {!selectedScreenMesh && (
+            <p className="rounded bg-amber-500/10 p-2 text-[10px] text-amber-200">
+              No screen mesh auto-detected. Click <strong>Pick in 3D</strong> and click the phone screen, or choose it above.
+            </p>
+          )}
+
+          {/* UV Projection & Orientation */}
+          <div className="border-t border-orbit-border-subtle pt-2">
+            <span className="text-[10px] font-medium text-orbit-muted">
+              Screen UV Mapping
+            </span>
+            <div className="mt-1.5 grid grid-cols-3 gap-1 rounded bg-orbit-panel p-1">
+              {UV_MODES.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setScreenUvMode(m.id)}
+                  className={`rounded py-1 text-[10px] font-medium transition-colors ${
+                    screenUvMode === m.id
+                      ? 'bg-orbit-accent-soft text-orbit-accent'
+                      : 'text-orbit-muted hover:text-orbit-text'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-2 grid grid-cols-3 gap-1">
+              <button
+                type="button"
+                onClick={() => setScreenFlipX(!screenFlipX)}
+                className={`rounded border py-1 text-[10px] font-medium transition-colors ${
+                  screenFlipX
+                    ? 'border-orbit-accent/50 bg-orbit-accent-soft text-orbit-accent'
+                    : 'border-orbit-border bg-orbit-panel text-orbit-muted hover:text-orbit-text'
+                }`}
+              >
+                Flip X
+              </button>
+              <button
+                type="button"
+                onClick={() => setScreenFlipY(!screenFlipY)}
+                className={`rounded border py-1 text-[10px] font-medium transition-colors ${
+                  screenFlipY
+                    ? 'border-orbit-accent/50 bg-orbit-accent-soft text-orbit-accent'
+                    : 'border-orbit-border bg-orbit-panel text-orbit-muted hover:text-orbit-text'
+                }`}
+              >
+                Flip Y
+              </button>
+              <button
+                type="button"
+                onClick={() => setScreenRotate90(!screenRotate90)}
+                className={`rounded border py-1 text-[10px] font-medium transition-colors ${
+                  screenRotate90
+                    ? 'border-orbit-accent/50 bg-orbit-accent-soft text-orbit-accent'
+                    : 'border-orbit-border bg-orbit-panel text-orbit-muted hover:text-orbit-text'
+                }`}
+              >
+                Rotate 90°
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

@@ -16,6 +16,9 @@ const SCREEN_FRAGMENT_SHADER = /* glsl */ `
   uniform vec2 uOffset;
   uniform vec3 uBgColor;
   uniform float uBrightness;
+  uniform float uFlipX;
+  uniform float uFlipY;
+  uniform float uRotate90;
   varying vec2 vUv;
 
   void main() {
@@ -25,7 +28,18 @@ const SCREEN_FRAGMENT_SHADER = /* glsl */ `
       return;
     }
 
-    vec2 centered = vUv - 0.5;
+    vec2 baseUv = vUv;
+    if (uRotate90 > 0.5) {
+      baseUv = vec2(baseUv.y, 1.0 - baseUv.x);
+    }
+    if (uFlipX > 0.5) {
+      baseUv.x = 1.0 - baseUv.x;
+    }
+    if (uFlipY > 0.5) {
+      baseUv.y = 1.0 - baseUv.y;
+    }
+
+    vec2 centered = baseUv - 0.5;
     vec2 sampleUv = (centered / uScale) + 0.5 - uOffset;
 
     if (
@@ -82,9 +96,16 @@ export function createScreenShaderMaterial(): THREE.ShaderMaterial {
       uOffset: { value: new THREE.Vector2(0, 0) },
       uBgColor: { value: new THREE.Color('#090910') },
       uBrightness: { value: 1.0 },
+      uFlipX: { value: 0.0 },
+      uFlipY: { value: 0.0 },
+      uRotate90: { value: 0.0 },
     },
     vertexShader: SCREEN_VERTEX_SHADER,
     fragmentShader: SCREEN_FRAGMENT_SHADER,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
     toneMapped: false,
   });
 }

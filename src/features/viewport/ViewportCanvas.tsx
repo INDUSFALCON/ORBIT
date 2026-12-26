@@ -22,6 +22,8 @@ export const ViewportCanvas: React.FC = () => {
   const resetCamera = useViewportStore((s) => s.resetCamera);
   const toggleGrid = useViewportStore((s) => s.toggleGrid);
   const modelName = useDeviceStore((s) => s.modelName);
+  const isPickingScreenMesh = useDeviceStore((s) => s.isPickingScreenMesh);
+  const setPickingScreenMesh = useDeviceStore((s) => s.setPickingScreenMesh);
 
   return (
     <main className="relative flex flex-1 overflow-hidden bg-orbit-bg">
@@ -43,6 +45,20 @@ export const ViewportCanvas: React.FC = () => {
       <div className="pointer-events-none absolute right-4 top-3 rounded-md border border-orbit-border bg-orbit-surface/85 px-2.5 py-1 text-[10px] font-medium text-orbit-muted backdrop-blur select-none">
         {modelName}
       </div>
+
+      {/* Screen Mesh Pick Mode Prompt */}
+      {isPickingScreenMesh && (
+        <div className="absolute left-1/2 top-3 flex -translate-x-1/2 items-center gap-2 rounded-md border border-orbit-accent/60 bg-orbit-surface/95 px-3 py-1.5 text-xs text-orbit-text shadow-xl backdrop-blur">
+          <span>Click directly on the 3D phone screen surface to assign it</span>
+          <button
+            type="button"
+            onClick={() => setPickingScreenMesh(false)}
+            className="rounded bg-orbit-elevated px-2 py-0.5 text-[10px] text-orbit-muted hover:text-orbit-text"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
 
       {/* Bottom-Center Floating Camera Preset Bar */}
       <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-lg border border-orbit-border bg-orbit-surface/90 p-1 shadow-xl backdrop-blur">

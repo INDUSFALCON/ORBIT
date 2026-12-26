@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed (GLB Screen Replacement & UV Mapping)
+- Upgraded `GLBDeviceModel` and `glbScreenUtils.ts` with multi-signal screen mesh scoring (mesh name, material name, texture name, and smartphone display aspect ratio while excluding glass/frame parts) and unique per-mesh IDs.
+- Added automatic planar `[0..1]` UV normalization (`Auto`, `Planar`, `Raw UV`) for atlas-packed or non-standard GLB screen meshes, `DoubleSide` + `polygonOffset` in `ScreenShaderMaterial`, plus `Flip X`, `Flip Y`, `Rotate 90°`, and **Pick in 3D** click-selection in `DevicePanel`.
+- Added unit tests (`src/three/glbScreenUtils.test.ts`, 9/9 tests passing).
+
 ### Added (Milestone 12 — Optimization and Distribution)
 - Configured Rolldown chunk splitting (`three-vendor`, `ui-vendor`) in `vite.config.mts`.
 - Added procedural 256×256 app icon generator (`scripts/generate_icon.mjs` -> `resources/icons/icon.png`) and BrowserWindow icon integration.
