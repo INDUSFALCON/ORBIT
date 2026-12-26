@@ -16,7 +16,13 @@
 
 ## 2. Environment HDRIs & Presets — Pending Audit (Milestones 6–7)
 
-*None added yet. Candidates such as Poly Haven (CC0) HDRIs will be audited and logged here before bundling.*
+*None bundled. Lighting IBL uses procedural Three.js/Drei `<Lightformer>` environments and backdrops use custom GLSL shaders.*
+
+## 3. Bundled Open-Source Binaries
+
+| Dependency | Version | Source | License | Notes |
+|---|---|---|---|---|
+| `ffmpeg-static` | 5.3.0 (FFmpeg 6.1.1) | https://github.com/eugeneware/ffmpeg-static | GPL-3.0-or-later | Unpacked via `asarUnpack` for offline MP4 video export; falls back to system `ffmpeg` if available |
 
 ---
 

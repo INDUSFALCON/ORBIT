@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 10 — Video Export)
+- Integrated `ffmpeg-static` (FFmpeg 6.1.1) and `FfmpegExportService` (`electron/services/ffmpegService.ts`) with validated `stdin` rawvideo -> H.264 MP4 encoding and cancellation cleanup.
+- Built deterministic frame-stepping video export (`src/features/export/videoExporter.ts`) synchronizing timeline tracks and screen video frames across 24/30/60 FPS up to 4K.
+- Enabled Video (MP4) mode in `ExportModal` with live frame progress, ETA, and cancellation.
+
 ### Added (Milestone 9 — High-Resolution Image Export)
 - Implemented dedicated offscreen MSAA `WebGLRenderTarget` + `OutputShader` ACESFilmic pipeline (`src/three/exportBridge.ts`) supporting 1080p, 2K, and 4K across 16:9, 9:16, 1:1, and 4:5 aspect ratios.
 - Added PNG, JPG, and alpha-cutout Transparent PNG encoding and validated native save IPC (`electron/ipc/exportHandlers.ts`).

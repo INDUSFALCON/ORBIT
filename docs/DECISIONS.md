@@ -33,3 +33,8 @@ This log records key technical and product decisions, alternatives considered, a
 - **Status:** Active Policy
 - **Decision:** No third-party 3D model, HDRI, or font may be committed to the public GitHub repository or bundled in builds until its license, attribution, modification, and redistribution rights are verified and recorded in `docs/ASSET_LICENSES.md`.
 - **Rationale:** Protects the public repository and future distribution from licensing violations.
+
+## DEC-007: Bundled Free Static FFmpeg Binary (`ffmpeg-static`)
+- **Status:** Confirmed (Milestone 10)
+- **Decision:** Use `ffmpeg-static` (`6.1.1-essentials_build`, GPL-3.0-or-later) with automatic fallback to system `ffmpeg` on `PATH`, unpacked outside `app.asar` in packaged builds.
+- **Rationale:** Ensures offline out-of-the-box MP4 encoding on Windows without forcing users to manually configure `PATH`, using 100% free open-source software (with GPLv3 attribution/compliance noted for binary distribution).

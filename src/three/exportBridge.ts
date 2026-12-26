@@ -27,7 +27,7 @@ class HighResExportBridge {
     width: number;
     height: number;
     transparent: boolean;
-  }): Uint8ClampedArray {
+  }): Uint8Array {
     if (!this.ctx) {
       throw new Error('3D renderer is not initialized yet.');
     }
@@ -117,7 +117,7 @@ class HighResExportBridge {
       const raw = new Uint8Array(width * height * 4);
       gl.readRenderTargetPixels(ldrTarget, 0, 0, width, height, raw);
 
-      const flipped = new Uint8ClampedArray(width * height * 4);
+      const flipped = new Uint8Array(width * height * 4);
       const rowBytes = width * 4;
       for (let y = 0; y < height; y++) {
         const srcStart = (height - 1 - y) * rowBytes;

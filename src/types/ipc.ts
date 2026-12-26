@@ -26,6 +26,25 @@ export interface SaveImagePayload {
   bytes: Uint8Array;
 }
 
+export interface FfmpegStatus {
+  available: boolean;
+  source: 'bundled' | 'system' | 'none';
+  version: string | null;
+}
+
+export interface StartVideoExportPayload {
+  outputPath: string;
+  width: number;
+  height: number;
+  fps: 24 | 30 | 60;
+  totalFrames: number;
+}
+
+export interface VideoExportResult {
+  outputPath: string;
+  sizeBytes: number;
+}
+
 export interface OrbitAPI {
   app: {
     getInfo: () => Promise<AppInfo>;
@@ -43,6 +62,12 @@ export interface OrbitAPI {
   };
   export: {
     saveImage: (payload: SaveImagePayload) => Promise<string | null>;
+    checkFfmpeg: () => Promise<FfmpegStatus>;
+    selectVideoPath: (defaultFileName: string) => Promise<string | null>;
+    startVideo: (payload: StartVideoExportPayload) => Promise<void>;
+    writeVideoFrame: (rgbaBytes: Uint8Array) => Promise<void>;
+    finishVideo: () => Promise<VideoExportResult>;
+    cancelVideo: () => Promise<void>;
   };
 }
 

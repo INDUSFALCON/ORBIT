@@ -1,13 +1,13 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-26  
-**Current Milestone:** Milestone 9 Complete → Starting Milestone 10 (Video Export)
+**Current Milestone:** Milestone 10 Complete → Starting Milestone 11 (Project Management)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 9 is complete and verified. ORBIT exports dedicated offscreen 1080p/2K/4K renders in PNG, JPG, and Transparent PNG formats across 16:9, 9:16, 1:1, and 4:5 aspect ratios without viewport screenshotting.
+Milestone 10 is complete and verified. ORBIT encodes frame-accurate H.264 MP4 videos (24/30/60 FPS, 1080p/2K/4K, 16:9/9:16/1:1/4:5) by stepping deterministically through the animation timeline and piping RGBA frames to FFmpeg (`ffmpeg-static` 6.1.1 with system FFmpeg fallback).
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`

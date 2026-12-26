@@ -1,10 +1,13 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
 import type {
   AppInfo,
+  FfmpegStatus,
   MediaDialogKind,
   OrbitAPI,
   SaveImagePayload,
   SelectedMediaFile,
+  StartVideoExportPayload,
+  VideoExportResult,
   WindowStatePayload,
 } from '../src/types/ipc';
 
@@ -18,6 +21,12 @@ const CHANNELS = {
   MEDIA_OPEN_DIALOG: 'orbit:media:open-dialog',
   MEDIA_CHECK_BUNDLED_ASSET: 'orbit:media:check-bundled-asset',
   EXPORT_SAVE_IMAGE: 'orbit:export:save-image',
+  EXPORT_CHECK_FFMPEG: 'orbit:export:check-ffmpeg',
+  EXPORT_SELECT_VIDEO_PATH: 'orbit:export:select-video-path',
+  EXPORT_START_VIDEO: 'orbit:export:start-video',
+  EXPORT_WRITE_VIDEO_FRAME: 'orbit:export:write-video-frame',
+  EXPORT_FINISH_VIDEO: 'orbit:export:finish-video',
+  EXPORT_CANCEL_VIDEO: 'orbit:export:cancel-video',
 } as const;
 
 const orbitAPI: OrbitAPI = Object.freeze({
@@ -49,6 +58,18 @@ const orbitAPI: OrbitAPI = Object.freeze({
   export: Object.freeze({
     saveImage: (payload: SaveImagePayload): Promise<string | null> =>
       ipcRenderer.invoke(CHANNELS.EXPORT_SAVE_IMAGE, payload),
+    checkFfmpeg: (): Promise<FfmpegStatus> =>
+      ipcRenderer.invoke(CHANNELS.EXPORT_CHECK_FFMPEG),
+    selectVideoPath: (defaultFileName: string): Promise<string | null> =>
+      ipcRenderer.invoke(CHANNELS.EXPORT_SELECT_VIDEO_PATH, defaultFileName),
+    startVideo: (payload: StartVideoExportPayload): Promise<void> =>
+      ipcRenderer.invoke(CHANNELS.EXPORT_START_VIDEO, payload),
+    writeVideoFrame: (rgbaBytes: Uint8Array): Promise<void> =>
+      ipcRenderer.invoke(CHANNELS.EXPORT_WRITE_VIDEO_FRAME, rgbaBytes),
+    finishVideo: (): Promise<VideoExportResult> =>
+      ipcRenderer.invoke(CHANNELS.EXPORT_FINISH_VIDEO),
+    cancelVideo: (): Promise<void> =>
+      ipcRenderer.invoke(CHANNELS.EXPORT_CANCEL_VIDEO),
   }),
 });
 

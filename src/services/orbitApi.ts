@@ -1,9 +1,12 @@
 import type {
   AppInfo,
+  FfmpegStatus,
   MediaDialogKind,
   OrbitAPI,
   SaveImagePayload,
   SelectedMediaFile,
+  StartVideoExportPayload,
+  VideoExportResult,
 } from '@/types/ipc';
 
 function getBridge(): OrbitAPI | null {
@@ -68,5 +71,39 @@ export const orbitClient = {
     const api = getBridge();
     if (!api) return null;
     return api.export.saveImage(payload);
+  },
+
+  async checkFfmpeg(): Promise<FfmpegStatus> {
+    const api = getBridge();
+    if (!api) return { available: false, source: 'none', version: null };
+    return api.export.checkFfmpeg();
+  },
+
+  async selectVideoPath(defaultFileName: string): Promise<string | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.export.selectVideoPath(defaultFileName);
+  },
+
+  async startVideoExport(payload: StartVideoExportPayload): Promise<void> {
+    const api = getBridge();
+    if (!api) throw new Error('Video export requires the Electron desktop shell.');
+    return api.export.startVideo(payload);
+  },
+
+  async writeVideoFrame(rgbaBytes: Uint8Array): Promise<void> {
+    const api = getBridge();
+    if (!api) throw new Error('Video export requires the Electron desktop shell.');
+    return api.export.writeVideoFrame(rgbaBytes);
+  },
+
+  async finishVideoExport(): Promise<VideoExportResult> {
+    const api = getBridge();
+    if (!api) throw new Error('Video export requires the Electron desktop shell.');
+    return api.export.finishVideo();
+  },
+
+  async cancelVideoExport(): Promise<void> {
+    await getBridge()?.export.cancelVideo();
   },
 };

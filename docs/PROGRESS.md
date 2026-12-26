@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 9 — High-Resolution Image Export (Complete) → Starting Milestone 10 (Video Export)  
-**Status:** Milestone 9 verified (`vitest` 6/6, `tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
+**Current Milestone:** Milestone 10 — Video Export (Complete) → Starting Milestone 11 (Project Management)  
+**Status:** Milestone 10 verified (`vitest` 6/6, `tsc`, Vite + Electron build, FFmpeg 6.1.1 + WebGL smoke test passed)  
 **Last Updated:** 2026-12-26
 
 ---
@@ -67,7 +67,12 @@
   - [x] Implemented validated image save IPC (`electron/ipc/exportHandlers.ts`)
   - [x] Built `ExportModal` (`src/features/export/ExportModal.tsx`) wired to TopToolbar `Export` CTA
   - [x] Verified `npm test` (6/6), `npm run build`, and Electron smoke test (`hasCanvas: true`)
-- [ ] **Milestone 10 — Video Export** (In Progress)
+- [x] **Milestone 10 — Video Export**
+  - [x] Installed `ffmpeg-static` (`6.1.1-essentials_build`, GPL-3.0-or-later) and implemented `FfmpegExportService` (`electron/services/ffmpegService.ts`) with system FFmpeg fallback and `app.asar.unpacked` resolution
+  - [x] Implemented deterministic frame-stepping video pipeline (`src/features/export/videoExporter.ts`) syncing timeline keyframes and `videoController.seekAndWait` before capturing RGBA frames to FFmpeg stdin
+  - [x] Enabled Video (MP4) export tab in `ExportModal` (1080p/2K/4K, 16:9/9:16/1:1/4:5, 24/30/60 FPS, progress bar, ETA, Cancel)
+  - [x] Verified `npm test` (6/6), `npm run build`, and Electron smoke test (`ffmpeg.available: true`)
+- [ ] **Milestone 11 — Project Management** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**
