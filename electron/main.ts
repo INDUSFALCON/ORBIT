@@ -1,6 +1,7 @@
 import { app, BrowserWindow, protocol, shell } from 'electron';
 import path from 'node:path';
 import { IPC_CHANNELS, registerAppHandlers } from './ipc/appHandlers';
+import { registerExportHandlers } from './ipc/exportHandlers';
 import { registerMediaHandlers, registerMediaProtocol } from './ipc/mediaHandlers';
 
 protocol.registerSchemesAsPrivileged([
@@ -109,6 +110,7 @@ app.whenReady().then(() => {
   registerMediaProtocol();
   registerAppHandlers(() => mainWindow, isDev);
   registerMediaHandlers(() => mainWindow, isDev);
+  registerExportHandlers(() => mainWindow, isDev);
   createMainWindow();
 
   app.on('activate', () => {

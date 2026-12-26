@@ -4,6 +4,7 @@ import { TopToolbar } from '@/components/layout/TopToolbar';
 import { LeftSidebar } from '@/components/layout/LeftSidebar';
 import { RightInspector } from '@/components/layout/RightInspector';
 import { TimelinePanel } from '@/features/animation/TimelinePanel';
+import { ExportModal } from '@/features/export/ExportModal';
 import { ViewportCanvas } from '@/features/viewport/ViewportCanvas';
 import { orbitClient } from '@/services/orbitApi';
 import { useAppStore } from '@/stores/useAppStore';
@@ -43,6 +44,7 @@ export const App: React.FC = () => {
           <RightInspector />
         </div>
         <TimelinePanel />
+        <ExportModal />
       </div>
     </ErrorBoundary>
   );

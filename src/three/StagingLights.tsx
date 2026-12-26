@@ -140,19 +140,21 @@ export const StagingLights: React.FC = () => {
 
       {/* Optional Studio Floor Grid */}
       {showGrid && (
-        <Grid
-          position={[0, -0.925, 0]}
-          args={[14, 14]}
-          cellSize={0.25}
-          cellThickness={0.5}
-          cellColor="#20202e"
-          sectionSize={1}
-          sectionThickness={1}
-          sectionColor="#323248"
-          fadeDistance={9}
-          fadeStrength={1.5}
-          infiniteGrid
-        />
+        <group name="orbit-floor-grid">
+          <Grid
+            position={[0, -0.925, 0]}
+            args={[14, 14]}
+            cellSize={0.25}
+            cellThickness={0.5}
+            cellColor="#20202e"
+            sectionSize={1}
+            sectionThickness={1}
+            sectionColor="#323248"
+            fadeDistance={9}
+            fadeStrength={1.5}
+            infiniteGrid
+          />
+        </group>
       )}
     </>
   );

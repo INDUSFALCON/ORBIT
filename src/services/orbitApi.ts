@@ -2,6 +2,7 @@ import type {
   AppInfo,
   MediaDialogKind,
   OrbitAPI,
+  SaveImagePayload,
   SelectedMediaFile,
 } from '@/types/ipc';
 
@@ -61,5 +62,11 @@ export const orbitClient = {
     const api = getBridge();
     if (!api) return false;
     return api.media.checkBundledAsset(relativePath);
+  },
+
+  async saveImage(payload: SaveImagePayload): Promise<string | null> {
+    const api = getBridge();
+    if (!api) return null;
+    return api.export.saveImage(payload);
   },
 };

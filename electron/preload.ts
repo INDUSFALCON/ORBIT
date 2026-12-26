@@ -3,6 +3,7 @@ import type {
   AppInfo,
   MediaDialogKind,
   OrbitAPI,
+  SaveImagePayload,
   SelectedMediaFile,
   WindowStatePayload,
 } from '../src/types/ipc';
@@ -16,6 +17,7 @@ const CHANNELS = {
   WINDOW_MAXIMIZED_CHANGED: 'orbit:window:maximized-changed',
   MEDIA_OPEN_DIALOG: 'orbit:media:open-dialog',
   MEDIA_CHECK_BUNDLED_ASSET: 'orbit:media:check-bundled-asset',
+  EXPORT_SAVE_IMAGE: 'orbit:export:save-image',
 } as const;
 
 const orbitAPI: OrbitAPI = Object.freeze({
@@ -43,6 +45,10 @@ const orbitAPI: OrbitAPI = Object.freeze({
       ipcRenderer.invoke(CHANNELS.MEDIA_OPEN_DIALOG, kind),
     checkBundledAsset: (relativePath: string): Promise<boolean> =>
       ipcRenderer.invoke(CHANNELS.MEDIA_CHECK_BUNDLED_ASSET, relativePath),
+  }),
+  export: Object.freeze({
+    saveImage: (payload: SaveImagePayload): Promise<string | null> =>
+      ipcRenderer.invoke(CHANNELS.EXPORT_SAVE_IMAGE, payload),
   }),
 });
 

@@ -280,7 +280,12 @@ export const BackgroundRig: React.FC<BackgroundRigProps> = ({
   }
 
   return (
-    <mesh frustumCulled={false} renderOrder={-1000} material={material}>
+    <mesh
+      name="orbit-background-quad"
+      frustumCulled={false}
+      renderOrder={-1000}
+      material={material}
+    >
       <planeGeometry args={[2, 2]} />
     </mesh>
   );

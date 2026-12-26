@@ -20,6 +20,12 @@ export interface SelectedMediaFile {
   sizeBytes: number;
 }
 
+export interface SaveImagePayload {
+  defaultFileName: string;
+  format: 'png' | 'jpg';
+  bytes: Uint8Array;
+}
+
 export interface OrbitAPI {
   app: {
     getInfo: () => Promise<AppInfo>;
@@ -34,6 +40,9 @@ export interface OrbitAPI {
   media: {
     openDialog: (kind: MediaDialogKind) => Promise<SelectedMediaFile | null>;
     checkBundledAsset: (relativePath: string) => Promise<boolean>;
+  };
+  export: {
+    saveImage: (payload: SaveImagePayload) => Promise<string | null>;
   };
 }
 

@@ -1,8 +1,8 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 8 — Animation Timeline (Complete) → Starting Milestone 9 (High-Resolution Image Export)  
-**Status:** Milestone 8 verified (`vitest`, `tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
-**Last Updated:** 2026-12-16
+**Current Milestone:** Milestone 9 — High-Resolution Image Export (Complete) → Starting Milestone 10 (Video Export)  
+**Status:** Milestone 9 verified (`vitest` 6/6, `tsc`, Vite + Electron build, WebGL canvas smoke test passed)  
+**Last Updated:** 2026-12-26
 
 ---
 
@@ -61,7 +61,13 @@
   - [x] Implemented `useTimelineStore`, `cameraBridge`, and `TimelineSceneSync` (60 FPS deterministic evaluation + screen video playback sync)
   - [x] Built `TimelinePanel` (transport controls, frame stepping, loop, video sync, duration/FPS selectors, keyframe diamonds, easing & value editor) and `AnimationPanel` (4 motion presets + per-track keyframing)
   - [x] Verified `npm test`, `npm run build`, and Electron smoke test (`hasCanvas: true`)
-- [ ] **Milestone 9 — High-Resolution Image Export** (In Progress)
+- [x] **Milestone 9 — High-Resolution Image Export**
+  - [x] Created `src/types/export.ts`, `src/utils/exportDimensions.ts`, and unit tests (`src/utils/exportDimensions.test.ts`)
+  - [x] Implemented `HighResExportBridge` (`src/three/exportBridge.ts`) rendering to MSAA `HalfFloatType` `WebGLRenderTarget` -> `OutputShader` (`ACES_FILMIC_TONE_MAPPING` + `SRGB_TRANSFER`) -> PNG / JPG / Transparent PNG
+  - [x] Implemented validated image save IPC (`electron/ipc/exportHandlers.ts`)
+  - [x] Built `ExportModal` (`src/features/export/ExportModal.tsx`) wired to TopToolbar `Export` CTA
+  - [x] Verified `npm test` (6/6), `npm run build`, and Electron smoke test (`hasCanvas: true`)
+- [ ] **Milestone 10 — Video Export** (In Progress)
 - [ ] **Milestone 3 — iPhone 17 Pro Model**
 - [ ] **Milestone 4 — Screenshot Importer**
 - [ ] **Milestone 5 — Video Importer**

@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 9 — High-Resolution Image Export)
+- Implemented dedicated offscreen MSAA `WebGLRenderTarget` + `OutputShader` ACESFilmic pipeline (`src/three/exportBridge.ts`) supporting 1080p, 2K, and 4K across 16:9, 9:16, 1:1, and 4:5 aspect ratios.
+- Added PNG, JPG, and alpha-cutout Transparent PNG encoding and validated native save IPC (`electron/ipc/exportHandlers.ts`).
+- Built `ExportModal` (`src/features/export/ExportModal.tsx`) and enabled TopToolbar `Export` CTA.
+
 ### Added (Milestone 8 — Animation Timeline)
 - Implemented deterministic keyframe evaluation engine (`src/utils/keyframeEvaluator.ts`, `src/types/animation.ts`) with Vitest unit test coverage (`npm test`).
 - Built `useTimelineStore`, `cameraBridge`, and `TimelineSceneSync` animating device transforms, camera pose, lighting, background, and synchronized screen video playback.

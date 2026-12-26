@@ -18,6 +18,7 @@ export const TopToolbar: React.FC = () => {
   const projectName = useAppStore((s) => s.projectName);
   const isMaximized = useAppStore((s) => s.isMaximized);
   const setIsMaximized = useAppStore((s) => s.setIsMaximized);
+  const setExportModalOpen = useAppStore((s) => s.setExportModalOpen);
   const resetCamera = useViewportStore((s) => s.resetCamera);
   const toggleGrid = useViewportStore((s) => s.toggleGrid);
   const showGrid = useViewportStore((s) => s.showGrid);
@@ -47,7 +48,7 @@ export const TopToolbar: React.FC = () => {
             {projectName}
           </span>
           <span className="rounded bg-orbit-elevated px-1.5 py-0.5 text-[10px] font-medium text-orbit-dim">
-            M8 Timeline
+            M9 Export
           </span>
         </div>
       </div>
@@ -101,13 +102,12 @@ export const TopToolbar: React.FC = () => {
       <div className="app-no-drag flex items-center gap-2">
         <button
           type="button"
-          disabled
-          title="Export Image / Video — Planned (Milestones 9–10)"
-          className="flex h-7 cursor-not-allowed items-center gap-1.5 rounded-md border border-orbit-border bg-orbit-panel px-2.5 text-xs font-medium text-orbit-dim"
+          onClick={() => setExportModalOpen(true)}
+          title="Export High-Resolution Image"
+          className="flex h-7 items-center gap-1.5 rounded-md bg-orbit-accent px-3 text-xs font-medium text-white transition-colors hover:bg-orbit-accent-hover"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Export</span>
-          <span className="text-[10px] text-orbit-dim/70">M9</span>
         </button>
 
         <span className="mx-1 h-4 w-px bg-orbit-border" />
