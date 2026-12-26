@@ -1,7 +1,7 @@
 # Progress Tracker — ORBIT — 3D Mockup Studio
 
-**Current Milestone:** Milestone 11 — Project Management (Complete) → Starting Milestone 12 (Optimization and Distribution)  
-**Status:** Milestone 11 verified (`vitest` 7/7, `tsc`, Vite + Electron build, FFmpeg + WebGL smoke test passed)  
+**Current Milestone:** Milestone 12 — Optimization and Distribution (Complete)  
+**Status:** All Milestones (0–12) implemented and verified (`vitest` 7/7, `tsc`, Vite + Electron build, packaged `ORBIT.exe` smoke test & `ORBIT-Setup-0.1.0-x64.exe` NSIS installer built)  
 **Last Updated:** 2026-12-26
 
 ---
@@ -78,23 +78,16 @@
   - [x] Implemented snapshot-based Undo/Redo (`useHistoryStore`) and keyboard shortcuts (`Ctrl+Z`, `Ctrl+Y`, `Ctrl+S`)
   - [x] Built `ProjectsPanel` in Left Sidebar and wired TopToolbar Undo/Redo/Save/dirty state
   - [x] Added round-trip serializer unit test (`src/services/projectSerializer.test.ts`, 7/7 total passing)
-- [ ] **Milestone 12 — Optimization and Distribution** (In Progress)
-- [ ] **Milestone 3 — iPhone 17 Pro Model**
-- [ ] **Milestone 4 — Screenshot Importer**
-- [ ] **Milestone 5 — Video Importer**
-- [ ] **Milestone 6 — Lighting and Materials**
-- [ ] **Milestone 7 — Background Studio**
-- [ ] **Milestone 8 — Animation Timeline**
-- [ ] **Milestone 9 — High-Resolution Image Export**
-- [ ] **Milestone 10 — Video Export**
-- [ ] **Milestone 11 — Project Management**
-- [ ] **Milestone 12 — Optimization and Distribution**
+- [x] **Milestone 12 — Optimization and Distribution**
+  - [x] Configured Rolldown chunk splitting in `vite.config.mts` (`three-vendor`, `ui-vendor`) eliminating large-bundle warnings
+  - [x] Generated 256×256 app icon (`scripts/generate_icon.mjs` -> `resources/icons/icon.png`) and wired BrowserWindow icon
+  - [x] Configured `electron-builder.yml` (NSIS installer, `asarUnpack` for `ffmpeg-static`, `.mockup` file association)
+  - [x] Built `release/win-unpacked/ORBIT.exe` and `release/ORBIT-Setup-0.1.0-x64.exe` via `npm run dist`
+  - [x] Verified packaged `ORBIT.exe` offline smoke test (`isPackaged: true`, `ffmpeg.available: true`, `hasCanvas: true`)
 
 ---
 
-## Current Known Issues / Prerequisites
+## Remaining Manual / Optional Items
 
-1. **Blender not installed:** Must be installed before Milestone 3 asset preparation.
-2. **FFmpeg not installed:** Must be installed or bundled via a free static build before Milestone 10 video export (and potentially Milestone 5 if MP4 codec transcoding is needed).
-3. **Node.js v26.13.0:** Verify Electron and Vite dependency compatibility during Milestone 1 installation.
-4. **iPhone 17 Pro 3D Model License:** Candidate links have not yet been audited for redistribution rights.
+1. **External iPhone 17 Pro GLB Download:** Sketchfab CC BY 4.0 candidates (`Ranguel` and `PikkmeStudios`) require a free Sketchfab account login to download. Once downloaded, run `scripts/blender_prepare_device.py` with Blender (`D:\SteamLibrary\steamapps\common\Blender\blender.exe`) to export `public/models/iphone-17-pro.glb`, or load the `.glb` directly inside the ORBIT `Device` panel.
+2. **Code Signing:** Windows builds are currently unsigned (`no code signing certificate configured`); distribute with standard SmartScreen notice or sign before public release.

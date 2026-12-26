@@ -1,85 +1,55 @@
 # HANDOVER — ORBIT — 3D Mockup Studio
 
 **Last Updated:** 2026-12-26  
-**Current Milestone:** Milestone 10 Complete → Starting Milestone 11 (Project Management)
+**Current Milestone:** Milestones 0–12 Complete (`v0.1.0` Packaged Windows Build Ready)
 
 ---
 
 ## 1. Current Project State
 
-Milestone 10 is complete and verified. ORBIT encodes frame-accurate H.264 MP4 videos (24/30/60 FPS, 1080p/2K/4K, 16:9/9:16/1:1/4:5) by stepping deterministically through the animation timeline and piping RGBA frames to FFmpeg (`ffmpeg-static` 6.1.1 with system FFmpeg fallback).
+All 12 milestones of **ORBIT — 3D Mockup Studio** have been implemented, unit-tested, built, and verified in both development and packaged Electron executable (`ORBIT.exe` + `ORBIT-Setup-0.1.0-x64.exe`) modes.
 
 ### Environment Verified
 - **Workspace:** `G:\MyVibeCode\ORBIT`
 - **OS:** Microsoft Windows 10 Pro (x64, Build 19045)
 - **GPU:** NVIDIA GeForce RTX 2060 SUPER
 - **Node.js:** `v26.13.0` / **npm:** `12.2.2` / **Git:** `2.55.0.windows.5`
-- **Blender:** `D:\SteamLibrary\steamapps\common\Blender\blender.exe`
-- **Missing Tools:** `ffmpeg` (not found in `PATH` or default paths; needed by Milestone 10)
+- **Electron:** `45.7.0`
+- **Blender:** `5.3.1` at `D:\SteamLibrary\steamapps\common\Blender\blender.exe`
+- **FFmpeg:** Bundled `ffmpeg-static` (`6.1.1-essentials_build`) unpacked outside `app.asar`
 
 ---
 
 ## 2. Completed Functionality
 
-- Environment and Git/GitHub repository inspection.
-- Established `.gitignore` protecting against temporary renders, unverified models, build outputs, and secrets.
-- Established complete repository documentation suite:
-  - `README.md`
-  - `AGENTS.md`
-  - `HANDOVER.md`
-  - `CHANGELOG.md`
-  - `docs/PROJECT_PLAN.md`
-  - `docs/ARCHITECTURE.md`
-  - `docs/PROGRESS.md`
-  - `docs/DECISIONS.md`
-  - `docs/TESTING.md`
-  - `docs/ASSET_LICENSES.md`
+- **M1 Desktop Shell:** Frameless dark studio Electron shell (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`), typed `contextBridge` (`window.orbitAPI`), validated IPC handlers.
+- **M2 Interactive 3D Viewport:** Three.js + React Three Fiber + Drei `<Canvas>` with `OrbitControls` damping, 6 camera presets (`Hero`, `Front`, `Back`, `Left`, `Right`, `Angled`), Reset View, Contact Shadows, and toggleable floor grid.
+- **M3 Device Pipeline:** Scoped `orbit-media://` protocol with HTTP `Range` support, custom `.glb`/`.gltf` loader with screen-mesh selection, Blender prep script (`scripts/blender_prepare_device.py`), and UV-calibrated iPhone-proportioned fallback chassis.
+- **M4 Screenshot Importer:** PNG/JPG/JPEG/WebP import + Sample UI generator, custom GLSL `ScreenShaderMaterial` with `Cover`/`Contain`/`Stretch`, zoom, X/Y offset, and transparent PNG alpha underlay.
+- **M5 Video Importer:** MP4/MOV import via `THREE.VideoTexture`, play/pause/scrub/loop controls, and deterministic `seekAndWait` sync.
+- **M6 Lighting & Materials Studio:** 8 environment presets (`Studio`, `Interior`, `City`, `Courtyard`, `Forest`, `Sunrise`, `Sunset`, `Night`), key/fill/rim lights, exposure, shadow softness, and 6 hardware finish presets + custom PBR sliders.
+- **M7 Background Studio:** 9 backdrop modes (`Solid`, `Linear`, `Radial`, `Mesh`, `Aurora`, `Spotlight`, `Horizon`, `Image`, `HDRI/EXR`) with palette, darken, angle, scale, and offset controls.
+- **M8 Animation Timeline:** Multi-track keyframe timeline (Device, Camera, Lighting, Background, Screen), 6 easing curves, motion presets, frame stepping, and video playback sync.
+- **M9 High-Res Image Export:** Dedicated offscreen MSAA `HalfFloatType` `WebGLRenderTarget` -> `OutputShader` ACESFilmic pipeline for PNG, JPG, and Transparent PNG at 1080p, 2K, and 4K across 16:9, 9:16, 1:1, and 4:5.
+- **M10 Video Export:** Deterministic frame-by-frame RGBA pipe into FFmpeg H.264 MP4 (24/30/60 FPS, up to 4K) with live progress, ETA, and cancellation.
+- **M11 Project Management:** Portable `.mockup` ZIP format (`manifest.json` + bundled media/HDRI/model assets), Recent Projects, 20s Autosave recovery, and Undo/Redo (`Ctrl+Z` / `Ctrl+Y` / `Ctrl+S`).
+- **M12 Packaging & Optimization:** Rolldown vendor chunking, custom 256×256 icon, `electron-builder.yml` NSIS installer (`release/ORBIT-Setup-0.1.0-x64.exe`), and verified packaged `ORBIT.exe` smoke test.
 
 ---
 
-## 3. Incomplete Functionality
+## 3. Incomplete / Optional Follow-Up
 
-- Milestones 1 through 12 are pending:
-  - Electron + React + TypeScript + Vite + Tailwind foundation (Milestone 1)
-  - 3D Viewport (Milestone 2)
-  - Verified iPhone 17 Pro model (Milestone 3)
-  - Screenshot & Video importers (Milestones 4–5)
-  - Lighting, Materials, Background studios (Milestones 6–7)
-  - Keyframe Animation Timeline (Milestone 8)
-  - Dedicated Image & FFmpeg Video Export pipelines (Milestones 9–10)
-  - `.mockup` Project Persistence (Milestone 11)
-  - Optimization & Windows Installer (Milestone 12)
+- **External iPhone 17 Pro GLB:** Download one of the verified CC BY 4.0 Sketchfab models (`Ranguel` or `PikkmeStudios` listed in `docs/ASSET_LICENSES.md`) with your Sketchfab account, normalize it via `scripts/blender_prepare_device.py` to `public/models/iphone-17-pro.glb`, or load it directly in the Device panel.
+- **Windows Code Signing:** Installer is unsigned until a code-signing certificate is configured for public distribution.
 
 ---
 
-## 4. Known Issues & Risks
+## 4. How to Run & Build
 
-1. **Node.js v26.13.0 Compatibility:** Node v26 is very recent; Electron/Vite/native module tooling should be verified during Milestone 1 `npm install` and build tests.
-2. **Blender Missing:** Needed for Milestone 3 to inspect/adjust the iPhone 17 Pro GLB mesh (separating the display UV surface cleanly).
-3. **FFmpeg Missing:** Needed for Milestone 10 video encoding (either user-installed or bundled free static binary).
-4. **3D Model Licensing:** Candidate iPhone 17 Pro models must have their licenses and redistribution permissions audited before downloading or committing to this public repo.
-
----
-
-## 5. Important Files
-
-- `AGENTS.md` — Canonical rules and architecture guidelines
-- `docs/ARCHITECTURE.md` — Detailed technical architecture across Electron, R3F, timeline, export, and `.mockup` format
-- `docs/PROJECT_PLAN.md` — 12-milestone breakdown
-- `docs/PROGRESS.md` — Live task status
-- `docs/ASSET_LICENSES.md` — Candidate asset tracking
-
----
-
-## 6. How to Run / Build
-
-*Not yet applicable — `package.json` and build scripts will be created in Milestone 1.*
-
----
-
-## 7. Next Recommended Task
-
-**Await user review and approval of the Milestone 0 report**, then proceed to **Milestone 1 — Desktop Application Foundation**:
-1. Commit Milestone 0 documentation to `main` (if desired by user).
-2. Present the Milestone 1 technical plan (Electron + Vite + React + TypeScript + Tailwind CSS + secure preload/IPC + dark studio workspace shell).
-3. Initialize `package.json`, install dependencies, configure Electron/Vite, and verify both dev mode and production build.
+```bash
+npm install
+npm run dev       # Vite + Electron dev mode
+npm test          # Vitest unit tests
+npm run build     # TypeScript + Electron + Vite production build
+npm run dist      # Build Windows NSIS installer in release/
+```

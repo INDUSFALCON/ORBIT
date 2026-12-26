@@ -24,6 +24,7 @@ let mainWindow: BrowserWindow | null = null;
 
 function createMainWindow(): void {
   const preloadPath = path.join(__dirname, 'preload.js');
+  const iconPath = path.join(__dirname, '../../resources/icons/icon.png');
 
   mainWindow = new BrowserWindow({
     width: 1480,
@@ -32,6 +33,7 @@ function createMainWindow(): void {
     minHeight: 720,
     backgroundColor: '#0c0c10',
     title: 'ORBIT — 3D Mockup Studio',
+    icon: iconPath,
     frame: false,
     titleBarStyle: 'hidden',
     show: false,

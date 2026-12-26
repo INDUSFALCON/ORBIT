@@ -2,7 +2,7 @@
 
 **ORBIT** is a standalone Windows desktop application for creating realistic 3D iPhone mockups, product renders, and animated UI presentations—without requiring expertise in Blender or traditional 3D DCC software.
 
-> **Project Status:** Milestone 0 (Initialization & Architecture Planning). Source code scaffolding begins in Milestone 1 after plan approval.
+> **Project Status:** Milestones 0–12 Complete (`v0.1.0` build & Windows NSIS installer verified). Note: bundled iPhone 17 Pro GLB uses the built-in UV-calibrated chassis until a user-downloaded CC BY 4.0 Sketchfab model is placed in `public/models/iphone-17-pro.glb` or imported via the Device panel.
 
 ---
 
@@ -59,9 +59,6 @@ ORBIT lets UI/UX designers, product teams, and multimedia creators import mobile
 
 ## Installation & Commands
 
-> *Note: `package.json` and build scripts will be created during Milestone 1.*
-
-Planned scripts:
 ```bash
 # Install dependencies
 npm install
@@ -69,13 +66,16 @@ npm install
 # Run Electron + Vite development environment
 npm run dev
 
-# Type-check TypeScript
+# Run Vitest unit tests
+npm test
+
+# Type-check TypeScript (renderer + Electron main)
 npm run typecheck
 
 # Build production renderer and main bundles
 npm run build
 
-# Package Windows installer (Milestone 12)
+# Package Windows NSIS installer into release/
 npm run dist
 ```
 

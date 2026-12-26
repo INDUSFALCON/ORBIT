@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (Milestone 12 — Optimization and Distribution)
+- Configured Rolldown chunk splitting (`three-vendor`, `ui-vendor`) in `vite.config.mts`.
+- Added procedural 256×256 app icon generator (`scripts/generate_icon.mjs` -> `resources/icons/icon.png`) and BrowserWindow icon integration.
+- Configured `electron-builder.yml` with Windows NSIS installer, `.mockup` file association, and `asarUnpack` for `ffmpeg-static`.
+- Built and verified packaged `ORBIT.exe` (`isPackaged: true`, FFmpeg + WebGL verified) and `ORBIT-Setup-0.1.0-x64.exe`.
+
 ### Added (Milestone 11 — Project Management)
 - Implemented portable `.mockup` ZIP archive format (`electron/services/projectService.ts`, `electron/ipc/projectHandlers.ts`) bundling `manifest.json` and imported media/HDRI/model assets.
 - Added `useProjectStore`, `projectSerializer.ts`, Recent Projects history, and 20-second Autosave with startup recovery prompt (`ProjectsPanel`).

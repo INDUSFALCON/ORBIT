@@ -1,0 +1,32 @@
+appId: com.indusfalcon.orbit
+productName: ORBIT
+copyright: Copyright © 2026 ORBIT Studio Contributors
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - resources/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - node_modules/ffmpeg-static/**/*
+fileAssociations:
+  - ext: mockup
+    name: ORBIT Mockup Project
+    description: ORBIT 3D Mockup Studio Project File
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icons/icon.png
+  artifactName: ORBIT-Setup-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ORBIT — 3D Mockup Studio
